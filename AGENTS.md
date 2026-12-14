@@ -1,0 +1,64 @@
+# Guia do projeto: Site-Foxcat
+
+Leia este arquivo antes de mexer em qualquer coisa. Ele vale para IAs (Claude, Codex, Cursor etc.) e para pessoas.
+
+## O que é
+
+O portfólio do **Flua Fox (Ethan M.)**, editor de MMV/AMV, ilustrador e designer. É um site estático, num único `index.html`, sem framework e sem build.
+
+- Repositório: https://github.com/gengajogui-sudo/Site-Foxcat (branch `main`)
+- Endereço (depois de ativar o Pages): https://gengajogui-sudo.github.io/Site-Foxcat/
+- Pasta local: `Documentos\Site-Foxcat`
+
+## Mapa dos arquivos
+
+| Caminho | O que é |
+|---|---|
+| `index.html` | O site inteiro, com HTML e CSS juntos. Não tem JavaScript. |
+| `midia/mmv/`, `midia/amv/` | Vídeos em MP4 H.264, já prontos para web |
+| `midia/capas/` | Uma capa `.jpg` por vídeo, com o mesmo nome do vídeo |
+| `midia/estetica/` | Imagens das estéticas |
+| `docs/DADOS.md` | Preços, contato, textos e inventário dos vídeos. **Fonte da verdade.** |
+| `docs/COMO-FAZER.md` | Passo a passo das tarefas comuns |
+| `scripts/` | Scripts PowerShell para converter vídeo, gerar capa, checar e publicar |
+| `CHANGELOG.md` | Histórico de mudanças e pendências |
+
+## Regras
+
+1. **Toda mudança entra no `CHANGELOG.md`**, em `[Não lançado]` ou numa versão nova com data.
+2. **Preços, contato e textos vêm de `docs/DADOS.md`.** Se mudar no site, mude lá também. Não invente números, clientes, anos de experiência nem depoimentos.
+3. **Vídeo no site precisa ser MP4 H.264 + AAC com `faststart`.** HEVC, ProRes e `.mov` não tocam na maioria dos navegadores. Rode `scripts/checar-videos.ps1` antes de publicar.
+4. **Nenhum arquivo pode passar de 100 MB** (é o limite do GitHub). Acima de 50 MB o GitHub só avisa.
+5. **Conversão de vídeo só no processador**, com `-threads 2`. O dono do PC pediu para não usar a placa de vídeo, então nada de `h264_nvenc`, `qsv` ou `amf`. A conversão é pesada: avise antes de converter vários vídeos.
+6. **Peça aprovação** antes de instalar programas, publicar (push) ou apagar arquivos.
+7. **Não coloque dados pessoais** além dos que já estão em `docs/DADOS.md`.
+
+## Estilo (pedidos do dono)
+
+- **Visual simples.** Poucas seções, sem animações chamativas, sem modal e sem filtros.
+- **Cores sóbrias**, roxo e verde **sem neon**. Use só as variáveis de `:root` no `index.html`:
+  - fundo `#141218`, cartão `#1c1a22`, borda `#2e2a36`
+  - texto `#ebe7ee`, texto secundário `#a29cab`
+  - roxo `#6e5a94`, lavanda `#b4a5cf`, sálvia `#8fb49a`
+- **Texto humano**, em primeira pessoa e direto. Nada de frase inspiracional genérica ("transformando ideias em arte"...).
+- Fontes: Space Grotesk nos títulos e Inter no texto, pelo Google Fonts.
+
+## Ferramentas
+
+- **Git**: `C:\Program Files\Git\cmd\git.exe`. Instalado via `winget install Git.Git`. O login do GitHub fica salvo no Git Credential Manager.
+- **FFmpeg**: `winget install Gyan.FFmpeg`. Os scripts acham o FFmpeg sozinhos, pelo PATH ou pela pasta do winget.
+
+## Tarefas comuns
+
+Veja `docs/COMO-FAZER.md`. Em resumo:
+
+```powershell
+.\scripts\converter-video.ps1 -Entrada "C:\caminho\video.mov" -Saida midia\mmv\mmv-10.mp4
+.\scripts\gerar-capa.ps1 -Video midia\mmv\mmv-10.mp4
+.\scripts\checar-videos.ps1
+.\scripts\publicar.ps1 -Mensagem "Adiciona MMV 10"
+```
+
+## Estado atual
+
+Veja a seção `[Não lançado]` do `CHANGELOG.md`.

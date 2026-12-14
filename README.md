@@ -1,39 +1,28 @@
-# site-foxcat
+# Site-Foxcat
 
 Portfólio de **Flua Fox (Ethan M.)**: MMV, AMV, estéticas, ilustração e design.
 
-O site é estático, feito num único `index.html`, sem build. Para ver no computador, é só abrir o `index.html` no navegador.
+O site é estático, num único `index.html`, sem build. Para ver no computador, abra o `index.html` no navegador.
 
-## Estrutura
+## Por onde começar
 
-```
-index.html
-midia/
-  mmv/        mmv-03, 04, 05, 06, 08 e 09 (.mp4)
-  amv/        amv-01.mp4
-  capas/      uma imagem .jpg por vídeo (aparece antes do play)
-  estetica/   estetica-01.png ... estetica-07.png
-```
+| Arquivo | Para quê |
+|---|---|
+| [AGENTS.md](AGENTS.md) | Guia do projeto: regras, estilo, ferramentas. **Leia primeiro** (vale para IAs e pessoas). |
+| [docs/COMO-FAZER.md](docs/COMO-FAZER.md) | Passo a passo: adicionar vídeo, mudar preço, publicar, resolver problemas |
+| [docs/DADOS.md](docs/DADOS.md) | Preços, contato e inventário dos vídeos (fonte da verdade) |
+| [CHANGELOG.md](CHANGELOG.md) | O que mudou e o que está pendente |
 
-## Formato dos vídeos
-
-Todos os vídeos estão em **MP4 H.264 + AAC**, com `faststart`. É o formato que qualquer navegador toca e que começa a rodar antes de terminar de baixar. Vídeos em HEVC/H.265 ou em `.mov`/ProRes **não tocam** na maioria dos navegadores.
-
-Para converter um vídeo novo com FFmpeg:
+## Atalhos
 
 ```powershell
-ffmpeg -i entrada.mov -c:v libx264 -preset medium -crf 22 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart midia/mmv/mmv-10.mp4
+.\scripts\converter-video.ps1 -Entrada "C:\caminho\video.mov" -Saida midia\mmv\mmv-10.mp4
+.\scripts\gerar-capa.ps1 -Video midia\mmv\mmv-10.mp4
+.\scripts\checar-videos.ps1
+.\scripts\publicar.ps1 -Mensagem "Adiciona MMV 10"
 ```
 
-E a capa:
-
-```powershell
-ffmpeg -ss 1.5 -i midia/mmv/mmv-10.mp4 -frames:v 1 -vf scale=960:-2 -q:v 4 midia/capas/mmv-10.jpg
-```
-
-Depois é só copiar um bloco `<div class="vid">` no `index.html` e trocar os nomes.
-
-O GitHub aceita arquivos de até 100 MB. Pelo upload do site, o limite é 25 MB por arquivo.
+Precisa de Git (`winget install Git.Git`) e FFmpeg (`winget install Gyan.FFmpeg`).
 
 ## Publicar com GitHub Pages
 

@@ -1,0 +1,47 @@
+# Changelog
+
+Todas as mudanças do site ficam registradas aqui, da mais nova para a mais antiga.
+Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
+
+## [Não lançado]
+
+### Pendente
+- Converter **MMV 01** e **MMV 02** (estão em HEVC/H.265) e **MMV 07** (`.mov` ProRes, 332 MB) para H.264 e colocar no site. Os originais não estão no repositório. Veja `docs/DADOS.md` → "Vídeos fora do site".
+- Ativar o GitHub Pages (Settings → Pages → branch `main`, pasta `/`).
+- Confirmar se o WhatsApp é `47 9624-0480` (8 dígitos) ou `47 9 9624-0480`. O link atual usa `554796240480`.
+
+## [0.4.0] - 2026-12-14
+### Adicionado
+- `AGENTS.md` (e `CLAUDE.md`, que aponta para ele) com o guia para IAs e pessoas que forem mexer no projeto.
+- `docs/DADOS.md` com os dados do Flua Fox, os preços e o inventário dos vídeos.
+- `docs/COMO-FAZER.md` com o passo a passo das tarefas comuns.
+- `scripts/` com scripts para converter vídeo, gerar capa, checar os vídeos e publicar.
+- O projeto ganhou pasta própria: `Documentos\Site-Foxcat`.
+
+## [0.3.0] - 2026-12-14
+### Mudado
+- Cores menos neon: roxo acinzentado `#6e5a94`, lavanda `#b4a5cf` e sálvia `#8fb49a`, sobre fundo `#141218`.
+- O site mostra só os vídeos que tocam no navegador: MMV 03, 04, 05, 06, 08 e 09 (exibidos como MMV 1–6) e o AMV.
+- Os MMVs em H.264 ganharam `+faststart` (remux sem perda) para começarem a tocar antes de baixar tudo.
+- O AMV foi reconvertido para H.264 CRF 22 (39,5 MB → 23,8 MB).
+### Adicionado
+- Uma capa (`midia/capas/*.jpg`) para cada vídeo, tirada do meio dele. O começo tem a vinheta "Ethan_M.".
+### Removido
+- MMV 01 e 02 saíram do repositório (HEVC não toca na maioria dos navegadores).
+
+## [0.2.0] - 2026-12-14
+### Mudado
+- Site simplificado: intro, vídeos, estéticas, preços e contato, sem filtros nem modal.
+- Textos reescritos em primeira pessoa, mais diretos e sem frases de efeito.
+### Adicionado
+- Contato por WhatsApp.
+
+## [0.1.0] - 2026-12-13
+### Adicionado
+- Primeira versão em roxo e verde, publicada em `gengajogui-sudo/Site-Foxcat`.
+- Arquivos de mídia renomeados para minúsculas (`mmv-01.mp4`, `estetica-01.png`...). O GitHub Pages diferencia maiúsculas de minúsculas.
+- `.gitignore` para arquivos acima do limite de 100 MB do GitHub.
+
+## [0.0.1] - 2026-12-13
+### Adicionado
+- Rascunho arco-íris. Não foi publicado e foi substituído pela 0.1.0.
