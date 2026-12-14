@@ -8,6 +8,9 @@ O portfólio do **Flua Fox (Ethan M.)**, editor de MMV/AMV, ilustrador e designe
 
 - Repositório: https://github.com/gengajogui-sudo/Site-Foxcat (branch `main`)
 - Site no ar (GitHub Pages, branch `main`, pasta `/`): https://gengajogui-sudo.github.io/Site-Foxcat/. O repositório é **público**, então tudo que subir fica visível. Cada push atualiza o site em 1 a 2 minutos.
+- **Também no Vercel:** projeto `sitefoxcat`, no time `gengajogui-5782`, ligado ao mesmo repositório. Endereço: https://sitefoxcat.vercel.app/. Cada push em `main` gera um deploy de produção.
+  - Em 2026-12-14 o domínio ficou preso num deploy antigo e foi preciso **promover** o último deploy (Vercel → Deployments → ⋯ → Promote).
+  - Depois de publicar, confira se `sitefoxcat.vercel.app` mostra a versão nova.
 - Pasta local: `Documentos\Site-Foxcat`
 
 ## Mapa dos arquivos

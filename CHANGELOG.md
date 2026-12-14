@@ -22,6 +22,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Publicado
 - Em 2026-12-14 o repositório ficou **público** e o GitHub Pages foi ativado (branch `main`, pasta `/`). Site no ar: https://gengajogui-sudo.github.io/Site-Foxcat/
+- O Vercel (`sitefoxcat.vercel.app`) estava preso no deploy `ec69a69`. O deploy `c53e44a` foi promovido para produção manualmente.
 
 ### Adicionado
 - O mascote **Fox** ao lado dos vídeos (`midia/personagem/`): três figurinhas com moldura e o chibi recortado, com balão para o WhatsApp.
