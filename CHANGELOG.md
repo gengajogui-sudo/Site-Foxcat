@@ -9,6 +9,20 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Converter **MMV 01** e **MMV 02** (estão em HEVC/H.265) e **MMV 07** (`.mov` ProRes, 332 MB) para H.264 e colocar no site. Os originais não estão no repositório. Veja `docs/DADOS.md` → "Vídeos fora do site".
 - Ativar o GitHub Pages (Settings → Pages → branch `main`, pasta `/`).
 - Confirmar se o WhatsApp é `47 9624-0480` (8 dígitos) ou `47 9 9624-0480`. O link atual usa `554796240480`.
+- Conferir o novo layout num navegador, no computador e no celular. Ele não foi aberto ao ser feito, porque o PC de quem fez não podia usar a placa de vídeo.
+
+### Mudado
+- Novo layout baseado no modelo "Grain Archive" que o dono mandou:
+  - capa em tela cheia com a `estetica-05` em preto e branco, tingida de roxo e com granulado;
+  - três blocos de cor no topo;
+  - "Flua Fox" gigante cortado embaixo.
+- Títulos agora em Inter Tight 800/900 (antes Space Grotesk).
+- Granulado de filme leve na página inteira.
+- Vídeos em 2 colunas, com a coluna do mascote à direita.
+- Nova cor `--blue: #7d9cc9`.
+
+### Adicionado
+- O mascote **Fox** ao lado dos vídeos (`midia/personagem/`): três figurinhas com moldura e o chibi recortado, com balão para o WhatsApp.
 
 ## [0.4.0] - 2026-12-14
 ### Adicionado

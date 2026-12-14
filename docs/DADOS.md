@@ -8,6 +8,17 @@ Fonte da verdade para tudo o que aparece no site. Se algo mudar aqui, mude no `i
 - **Também conhecido como:** Ethan M. (`Ethan_M.` na vinheta dos vídeos)
 - **O que faz:** edição de vídeo (foco em MMV e AMV), estéticas de vídeo, ilustração, thumbnail e poster. Também edita vídeo fora do universo geek.
 
+## Mascote: Fox
+
+O personagem do Flua Fox: pelo azul, cabelo verde, olhos verdes, camiseta ou moletom roxo. As cores do site vêm dele. O esboço é assinado "Ethan" e tem escrito "fox".
+
+| Arquivo | O que é | Tamanho | Fundo |
+|---|---|---|---|
+| `midia/personagem/fox-abraco.png` | braços abertos, olhos de coração, fundo de jornal | 322×282 | opaco |
+| `midia/personagem/fox-retrato.png` | retrato com fogo azul | 327×434 | opaco |
+| `midia/personagem/fox-sketch.png` | esboço de camiseta roxa, assinado | 722×642 | branco opaco |
+| `midia/personagem/fox-chibi.png` | chibi sentado de moletom roxo | 602×642 | **transparente** |
+
 ## Contato
 
 - **WhatsApp:** +55 47 9624-0480 → link `https://wa.me/554796240480`

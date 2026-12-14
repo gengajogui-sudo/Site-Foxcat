@@ -18,6 +18,7 @@ O portfólio do **Flua Fox (Ethan M.)**, editor de MMV/AMV, ilustrador e designe
 | `midia/mmv/`, `midia/amv/` | Vídeos em MP4 H.264, já prontos para web |
 | `midia/capas/` | Uma capa `.jpg` por vídeo, com o mesmo nome do vídeo |
 | `midia/estetica/` | Imagens das estéticas |
+| `midia/personagem/` | O mascote Fox (`fox-abraco`, `fox-retrato`, `fox-sketch` e `fox-chibi`, este com fundo transparente) |
 | `docs/DADOS.md` | Preços, contato, textos e inventário dos vídeos. **Fonte da verdade.** |
 | `docs/COMO-FAZER.md` | Passo a passo das tarefas comuns |
 | `scripts/` | Scripts PowerShell para converter vídeo, gerar capa, checar e publicar |
@@ -35,13 +36,22 @@ O portfólio do **Flua Fox (Ethan M.)**, editor de MMV/AMV, ilustrador e designe
 
 ## Estilo (pedidos do dono)
 
-- **Visual simples.** Poucas seções, sem animações chamativas, sem modal e sem filtros.
+- **Layout editorial**, inspirado num modelo que o dono mandou (capa estilo "Grain Archive"):
+  - capa em tela cheia com foto em preto e branco tingida de roxo e granulado de filme;
+  - três blocos de cor no topo, centralizados (roxo, verde e azul: as cores do Fox);
+  - o nome "Flua Fox" gigante, cortado na borda de baixo.
+  - Na capa **não vai pessoa real**. A foto de fundo é uma estética (`estetica-05.webp`).
+- **Mascote "Fox"** (o personagem do Flua Fox), em `midia/personagem/`. Ele aparece **só ao lado dos vídeos**, na coluna `.mascote`:
+  - três figurinhas com moldura branca e leve rotação, mais o chibi recortado embaixo, com balão "me chama!" que leva ao WhatsApp;
+  - no celular, a coluna vira uma faixa horizontal acima dos vídeos;
+  - só o `fox-chibi.png` tem fundo transparente. Os outros precisam de moldura.
+- **Visual simples.** Poucas seções, sem animações chamativas, sem modal, sem filtros e sem JavaScript.
 - **Cores sóbrias**, roxo e verde **sem neon**. Use só as variáveis de `:root` no `index.html`:
   - fundo `#141218`, cartão `#1c1a22`, borda `#2e2a36`
   - texto `#ebe7ee`, texto secundário `#a29cab`
-  - roxo `#6e5a94`, lavanda `#b4a5cf`, sálvia `#8fb49a`
+  - roxo `#6e5a94`, lavanda `#b4a5cf`, sálvia `#8fb49a`, azul `#7d9cc9`
 - **Texto humano**, em primeira pessoa e direto. Nada de frase inspiracional genérica ("transformando ideias em arte"...).
-- Fontes: Space Grotesk nos títulos e Inter no texto, pelo Google Fonts.
+- Fontes: Inter Tight (800/900) nos títulos e Inter no texto, pelo Google Fonts.
 
 ## Ferramentas
 
