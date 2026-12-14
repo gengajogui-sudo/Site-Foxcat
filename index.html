@@ -138,7 +138,9 @@
 
   @media (max-width:960px){
     .palco{grid-template-columns:1fr}
-    .mascote{order:-1;flex-direction:row;justify-content:flex-start;overflow-x:auto;gap:1.4rem;padding:1.2rem .4rem 1.6rem}
+    .mascote{order:-1;flex-direction:row;justify-content:flex-start;overflow-x:auto;gap:1.4rem;padding:1.4rem .9rem 1.6rem;scrollbar-width:none}
+    .mascote::-webkit-scrollbar{display:none}
+    .balao{left:-.3rem}
     .fig{flex:none}
     .fig:nth-child(n){width:150px;transform:rotate(-2deg)}
     .fig:nth-child(even){transform:rotate(2deg)}
