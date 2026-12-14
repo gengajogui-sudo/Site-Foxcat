@@ -1,37 +1,39 @@
 # site-foxcat
 
-Portfólio de **Flua Fox (Ethan M.)**: editor de vídeo (MMV / AMV), ilustrador e designer.
+Portfólio de **Flua Fox (Ethan M.)**: MMV, AMV, estéticas, ilustração e design.
 
-Site estático em um único `index.html`, sem build. Para ver localmente, abra o `index.html` no navegador.
+O site é estático, feito num único `index.html`, sem build. Para ver no computador, é só abrir o `index.html` no navegador.
 
 ## Estrutura
 
 ```
 index.html
 midia/
-  estetica/  estetica-01.png ... estetica-07.png
-  mmv/       mmv-01.mp4 ... mmv-09.mp4
-  amv/       amv-01.mp4
+  mmv/        mmv-03, 04, 05, 06, 08 e 09 (.mp4)
+  amv/        amv-01.mp4
+  capas/      uma imagem .jpg por vídeo (aparece antes do play)
+  estetica/   estetica-01.png ... estetica-07.png
 ```
 
-## Adicionar ou trocar trabalhos
+## Formato dos vídeos
 
-No fim do `index.html` existe a lista `TRABALHOS`. Cada linha é um card:
+Todos os vídeos estão em **MP4 H.264 + AAC**, com `faststart`. É o formato que qualquer navegador toca e que começa a rodar antes de terminar de baixar. Vídeos em HEVC/H.265 ou em `.mov`/ProRes **não tocam** na maioria dos navegadores.
 
-```js
-{ tipo:"mmv", titulo:"MMV 10", video:"midia/mmv/mmv-10.mp4" }     // vídeo do repositório
-{ tipo:"amv", titulo:"AMV 02", youtube:"dQw4w9WgXcQ" }             // vídeo no YouTube (só o ID)
-{ tipo:"estetica", titulo:"Estética 08", img:"midia/estetica/estetica-08.png" }
+Para converter um vídeo novo com FFmpeg:
+
+```powershell
+ffmpeg -i entrada.mov -c:v libx264 -preset medium -crf 22 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart midia/mmv/mmv-10.mp4
 ```
 
-Se o arquivo de um card não carregar, o card some sozinho e os contadores do topo se ajustam.
+E a capa:
 
-## Limites do GitHub para vídeos
+```powershell
+ffmpeg -ss 1.5 -i midia/mmv/mmv-10.mp4 -frames:v 1 -vf scale=960:-2 -q:v 4 midia/capas/mmv-10.jpg
+```
 
-- O **upload pelo site** do GitHub aceita no máximo **25 MB por arquivo**. Por isso a maioria dos vídeos falha por ali. Envie pelo Git ou pelo GitHub Desktop.
-- Pelo Git, o limite é **100 MB por arquivo**. Acima de 50 MB o GitHub só avisa.
-- `mmv-07.mov` tem 332 MB e **não cabe no GitHub**. Para usar esse vídeo, comprima para `.mp4` com menos de 100 MB ou suba no YouTube (pode ser como "não listado") e troque a linha por `youtube:"ID"`.
-- O GitHub Pages recomenda até 1 GB por site. Para vídeos grandes, o YouTube é o caminho mais leve.
+Depois é só copiar um bloco `<div class="vid">` no `index.html` e trocar os nomes.
+
+O GitHub aceita arquivos de até 100 MB. Pelo upload do site, o limite é 25 MB por arquivo.
 
 ## Publicar com GitHub Pages
 

@@ -1,5 +1,8 @@
-# Acima do limite de 100 MB do GitHub: comprimir ou usar YouTube
-midia/mmv/mmv-07.mov
+*.mov
+# HEVC: não toca na maioria dos navegadores; reconverter para H.264 antes de usar
+midia/mmv/mmv-01.mp4
+midia/mmv/mmv-02.mp4
+midia-web/
 
 Thumbs.db
 desktop.ini

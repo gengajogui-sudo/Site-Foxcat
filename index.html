@@ -3,391 +3,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flua Fox · Editor de Vídeo, Ilustrador e Designer</title>
-<meta name="description" content="Portfólio de Flua Fox (Ethan M.): edição de MMV e AMV, estéticas de vídeo, ilustração, thumbnails e posters.">
-<meta property="og:title" content="Flua Fox · Editor de Vídeo">
-<meta property="og:description" content="MMV, AMV, estéticas, ilustração e design. Primeira comissão com 20% de desconto.">
+<title>Flua Fox · Edição de MMV e AMV</title>
+<meta name="description" content="Portfólio do Flua Fox (Ethan): MMV, AMV, estéticas, ilustração, thumbnail e poster.">
+<meta property="og:title" content="Flua Fox · Edição de MMV e AMV">
 <meta property="og:image" content="midia/estetica/estetica-01.png">
-<meta name="theme-color" content="#0c0a12">
+<meta name="theme-color" content="#141218">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0a12;
-    --surface:#15111f;
-    --surface-2:#1d1829;
-    --line:#2a2340;
-    --text:#ece9f5;
-    --muted:#a39cb8;
-    --purple:#8b5cf6;
-    --purple-soft:#a78bfa;
-    --green:#34d399;
-    --green-deep:#10b981;
-    --radius:16px;
-    --max:1180px;
+    --bg:#141218; --card:#1c1a22; --line:#2e2a36;
+    --text:#ebe7ee; --muted:#a29cab;
+    --purple:#6e5a94; --purple-soft:#b4a5cf; --green:#8fb49a;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
-  img,video{display:block;max-width:100%}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+  img,video{display:block;width:100%}
   a{color:inherit}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 1.5rem}
-  h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15;letter-spacing:-.02em}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+  h1,h2{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.15}
 
-  /* ---------- header ---------- */
-  .top{position:sticky;top:0;z-index:50;background:rgba(12,10,18,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .brand{display:flex;align-items:center;gap:.6rem;font-family:"Space Grotesk";font-weight:700;font-size:1.15rem;text-decoration:none}
-  .brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--purple),var(--green));display:grid;place-items:center;font-style:normal;font-size:.95rem;color:#0c0a12}
-  .menu{display:flex;gap:2rem;list-style:none}
-  .menu a{text-decoration:none;color:var(--muted);font-size:.95rem;font-weight:500;transition:color .2s}
-  .menu a:hover{color:var(--text)}
-  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.4rem;border-radius:10px;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .2s,background .2s,border-color .2s;border:1px solid transparent;cursor:pointer}
-  .btn-primary{background:var(--purple);color:#fff}
-  .btn-primary:hover{background:#7c4dee;transform:translateY(-2px)}
-  .btn-ghost{border-color:var(--line);color:var(--text);background:transparent}
-  .btn-ghost:hover{border-color:var(--green);color:var(--green)}
-  .top .btn{padding:.55rem 1.1rem}
-  @media (max-width:820px){.menu{display:none}}
+  /* topo */
+  .top{border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:"Space Grotesk";font-weight:700;text-decoration:none}
+  .logo span{color:var(--green)}
+  .top nav{display:flex;gap:1.5rem;font-size:.92rem}
+  .top nav a{color:var(--muted);text-decoration:none}
+  .top nav a:hover{color:var(--text)}
+  @media (max-width:600px){.top nav{display:none}}
 
-  /* ---------- hero ---------- */
-  .hero{position:relative;padding:7rem 0 5rem;overflow:hidden}
-  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(110px);opacity:.35;z-index:-1}
-  .hero::before{width:520px;height:520px;background:var(--purple);top:-180px;left:-120px}
-  .hero::after{width:420px;height:420px;background:var(--green-deep);bottom:-200px;right:-80px;opacity:.22}
-  .eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:600;color:var(--green);background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25);padding:.35rem .85rem;border-radius:999px}
-  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(52,211,153,.2)}
-  .hero h1{font-size:clamp(2.6rem,6.5vw,4.8rem);margin:1.4rem 0 1.2rem;max-width:15ch}
-  .hero h1 span{background:linear-gradient(90deg,var(--purple-soft),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p.lead{font-size:1.2rem;color:var(--muted);max-width:58ch}
-  .hero .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.2rem}
-  .stats{display:flex;flex-wrap:wrap;gap:2.8rem;margin-top:4rem;padding-top:2rem;border-top:1px solid var(--line)}
-  .stats b{display:block;font-family:"Space Grotesk";font-size:2rem;color:var(--text)}
-  .stats span{color:var(--muted);font-size:.9rem}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--purple);color:#fff;text-decoration:none;font-weight:600;padding:.75rem 1.3rem;border-radius:10px;transition:background .2s}
+  .btn:hover{background:#5f4d82}
+  .btn.zap{background:var(--green);color:#141218}
+  .btn.zap:hover{background:#a2c4ac}
 
-  /* ---------- sections ---------- */
-  section{padding:6rem 0;border-top:1px solid var(--line)}
-  .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:2.5rem}
-  .kicker{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--purple-soft);margin-bottom:.6rem}
-  .head h2{font-size:clamp(2rem,4vw,2.8rem)}
-  .head p{color:var(--muted);max-width:46ch}
+  /* intro */
+  .intro{padding:4.5rem 0 3.5rem}
+  .intro h1{font-size:clamp(2.2rem,5.5vw,3.4rem);margin-bottom:1rem}
+  .intro h1 span{color:var(--purple-soft)}
+  .intro p{color:var(--muted);font-size:1.1rem;max-width:56ch;margin-bottom:.8rem}
+  .intro p b{color:var(--text);font-weight:500}
+  .intro .btn{margin-top:1rem}
 
-  /* sobre */
-  .about{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:start}
-  .about p{color:var(--muted);font-size:1.08rem;margin-bottom:1.1rem}
-  .about p strong{color:var(--text);font-weight:600}
-  .services{display:grid;gap:.8rem}
-  .svc{display:flex;gap:1rem;align-items:flex-start;padding:1.1rem 1.2rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .2s}
-  .svc:hover{border-color:var(--purple)}
-  .svc .ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(139,92,246,.12);color:var(--purple-soft)}
-  .svc:nth-child(even) .ic{background:rgba(52,211,153,.1);color:var(--green)}
-  .svc h3{font-size:1.02rem;font-family:Inter;font-weight:600;letter-spacing:0}
-  .svc p{font-size:.92rem;color:var(--muted);margin:0}
-  @media (max-width:880px){.about{grid-template-columns:1fr}}
+  section{padding:3.5rem 0;border-top:1px solid var(--line)}
+  h2{font-size:1.7rem;margin-bottom:.4rem}
+  .sub{color:var(--muted);margin-bottom:1.8rem}
 
-  /* filtros + grid */
-  .filters{display:flex;flex-wrap:wrap;gap:.5rem}
-  .filters button{font:inherit;font-size:.9rem;font-weight:500;padding:.5rem 1.1rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
-  .filters button:hover{color:var(--text);border-color:var(--purple)}
-  .filters button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.4rem}
-  .item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s}
-  .item:hover{transform:translateY(-4px);border-color:var(--purple)}
-  .thumb{position:relative;aspect-ratio:16/9;background:#09070e;overflow:hidden}
-  .thumb img,.thumb video{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-  .item:hover .thumb img,.item:hover .thumb video{transform:scale(1.04)}
-  .play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-  .play span{width:58px;height:58px;border-radius:50%;background:rgba(12,10,18,.65);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;transition:background .2s,transform .2s}
-  .item:hover .play span{background:var(--purple);transform:scale(1.08)}
-  .meta{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.15rem}
-  .meta h3{font-size:1rem;font-family:Inter;font-weight:600;letter-spacing:0}
-  .badge{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .6rem;border-radius:6px}
-  .badge.mmv{background:rgba(139,92,246,.15);color:var(--purple-soft)}
-  .badge.amv{background:rgba(52,211,153,.12);color:var(--green)}
-  .badge.estetica{background:rgba(236,233,245,.08);color:var(--text)}
-  .more{text-align:center;margin-top:2.8rem}
+  /* vídeos */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.1rem}
+  .vid{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .vid video{aspect-ratio:16/9;background:#000;object-fit:contain}
+  .vid .info{display:flex;justify-content:space-between;padding:.7rem .9rem;font-size:.9rem}
+  .vid .info span{color:var(--muted)}
+
+  /* estéticas */
+  .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.8rem}
+  .shots a{border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+  .shots img{aspect-ratio:16/9;object-fit:cover;transition:opacity .2s}
+  .shots a:hover img{opacity:.8}
 
   /* preços */
-  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem}
-  .plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:2rem}
-  .plan.feat{background:linear-gradient(180deg,rgba(139,92,246,.14),var(--surface) 45%);border-color:rgba(139,92,246,.55)}
-  .plan h3{font-size:1.35rem;margin-bottom:.3rem;display:flex;align-items:center;justify-content:space-between}
-  .plan h3 small{font-family:Inter;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--green);background:rgba(52,211,153,.1);padding:.2rem .55rem;border-radius:6px}
-  .plan > p{color:var(--muted);font-size:.92rem;margin-bottom:1.4rem}
-  .line{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.85rem 0;border-top:1px solid var(--line)}
-  .line span{font-weight:500}
-  .line span em{display:block;font-style:normal;font-size:.83rem;color:var(--muted);font-weight:400}
-  .line b{font-family:"Space Grotesk";font-size:1.15rem;white-space:nowrap}
-  .line b sub{font-family:Inter;font-size:.78rem;color:var(--muted);font-weight:500;vertical-align:baseline}
-  .promo{margin-top:2rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;padding:2rem 2.2rem;border-radius:var(--radius);
-         background:linear-gradient(110deg,rgba(139,92,246,.22),rgba(16,185,129,.18));border:1px solid rgba(52,211,153,.3)}
-  .promo strong{font-family:"Space Grotesk";font-size:clamp(2rem,5vw,2.8rem);color:var(--green);line-height:1}
-  .promo p{color:var(--text);font-size:1.08rem;max-width:44ch}
+  .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.1rem}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.4rem 1.5rem}
+  .box h3{font-size:1rem;color:var(--purple-soft);margin-bottom:.5rem}
+  .row{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-top:1px solid var(--line)}
+  .row:first-of-type{border-top:0}
+  .row small{display:block;color:var(--muted);font-size:.82rem}
+  .row b{white-space:nowrap;font-weight:600}
+  .promo{margin-top:1.1rem;padding:1.1rem 1.4rem;border-radius:12px;border:1px solid rgba(143,180,154,.35);background:rgba(143,180,154,.07)}
+  .promo b{color:var(--green)}
 
-  /* cta / footer */
-  .cta{text-align:center}
-  .cta h2{font-size:clamp(2rem,5vw,3.2rem);max-width:18ch;margin:0 auto 1rem}
-  .cta p{color:var(--muted);margin-bottom:2rem}
-  footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.88rem}
-  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
-
-  /* modal */
-  .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:2rem;background:rgba(6,5,10,.9);backdrop-filter:blur(8px)}
-  .modal.on{display:flex}
-  .modal .box{width:min(1100px,100%);position:relative}
-  .modal video,.modal img,.modal iframe{width:100%;max-height:82vh;border-radius:12px;background:#000;border:0;object-fit:contain}
-  .modal iframe{aspect-ratio:16/9;height:auto}
-  .modal .cap{margin-top:.9rem;color:var(--muted);font-size:.95rem}
-  .close{position:absolute;top:-48px;right:0;background:none;border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1.1rem}
-  .close:hover{border-color:var(--green);color:var(--green)}
-
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
-  .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+  /* contato */
+  .contato p{color:var(--muted);max-width:52ch;margin-bottom:1.4rem}
+  .contato .links{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+  .contato .num{color:var(--text);font-weight:500}
+  footer{border-top:1px solid var(--line);padding:1.6rem 0;color:var(--muted);font-size:.85rem}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><i>F</i>Flua Fox</a>
-    <ul class="menu">
-      <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#trabalhos">Trabalhos</a></li>
-      <li><a href="#precos">Preços</a></li>
-    </ul>
-    <a class="btn btn-primary" href="#contato">Contratar</a>
+    <a class="logo" href="#">flua<span>fox</span></a>
+    <nav>
+      <a href="#videos">Vídeos</a>
+      <a href="#esteticas">Estéticas</a>
+      <a href="#precos">Preços</a>
+      <a href="#contato">Contato</a>
+    </nav>
   </div>
 </header>
 
-<main>
-  <div class="hero">
-    <div class="wrap">
-      <span class="eyebrow">Disponível para novos projetos</span>
-      <h1>Edições que prendem o olhar <span>do primeiro ao último frame.</span></h1>
-      <p class="lead">Sou Flua Fox (Ethan M.), editor de vídeo especializado em MMV e AMV. Também faço estéticas de vídeo, ilustração, thumbnails e posters.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#trabalhos">Ver trabalhos</a>
-        <a class="btn btn-ghost" href="#precos">Tabela de preços</a>
-      </div>
-      <div class="stats">
-        <div><b id="st-mmv">9</b><span>MMVs no portfólio</span></div>
-        <div><b id="st-amv">1</b><span>AMV no portfólio</span></div>
-        <div><b id="st-est">7</b><span>Estéticas de vídeo</span></div>
-        <div><b>20%</b><span>OFF na primeira comissão</span></div>
-      </div>
-    </div>
+<main class="wrap">
+
+  <div class="intro">
+    <h1>Oi, eu sou o <span>Flua Fox</span>.</h1>
+    <p>Pode me chamar de <b>Ethan</b> também. Eu edito vídeo, principalmente <b>MMV</b> (mangá) e <b>AMV</b> (anime). Também faço ilustração, thumbnail e poster.</p>
+    <p>Aqui embaixo estão alguns trabalhos meus. Se gostar de algum, me chama no WhatsApp que a gente conversa sobre o seu.</p>
+    <a class="btn zap" href="https://wa.me/554796240480" target="_blank" rel="noopener">Falar no WhatsApp</a>
   </div>
 
-  <section id="sobre">
-    <div class="wrap about">
-      <div class="reveal">
-        <p class="kicker">Sobre</p>
-        <h2 style="font-size:clamp(2rem,4vw,2.8rem);margin-bottom:1.4rem">Edição com ritmo, identidade e acabamento.</h2>
-        <p>Olá! Sou o <strong>Flua Fox</strong>, também conhecido como <strong>Ethan M.</strong>, e trabalho como <strong>editor de vídeo</strong>. Tenho interesse na sua vaga e montei este portfólio para mostrar meu trabalho.</p>
-        <p>Meu foco é <strong>edição geek</strong>. Nos <strong>MMVs</strong>, dou movimento, cor e som a páginas de mangá. Nos <strong>AMVs</strong>, sincronizo cenas de anime com a música. Cada corte, transição e efeito acompanha o ritmo da faixa.</p>
-        <p>Também edito vídeos fora do universo geek, como conteúdo para redes, vlogs e cortes. Além disso, crio ilustrações, thumbnails e posters, para que o seu projeto tenha a mesma identidade visual do vídeo até a capa.</p>
-      </div>
-      <div class="services reveal">
-        <div class="svc"><div class="ic"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5V4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/><path d="M8 7h8M8 11h6"/></svg></div><div><h3>MMV · Manga Music Video</h3><p>Páginas de mangá animadas, com cor, textura e efeitos.</p></div></div>
-        <div class="svc"><div class="ic"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div><div><h3>AMV · Anime Music Video</h3><p>Cenas de anime sincronizadas com a música.</p></div></div>
-        <div class="svc"><div class="ic"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="2.5"/><path d="M3 21l6-6 4 4 3-3 5 5"/><rect x="2" y="2" width="20" height="20" rx="2"/></svg></div><div><h3>Estética de vídeo</h3><p>Paleta, grade e acabamento visual para a sua edição.</p></div></div>
-        <div class="svc"><div class="ic"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg></div><div><h3>Ilustração</h3><p>Fotos de perfil e personagens completos.</p></div></div>
-        <div class="svc"><div class="ic"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><div><h3>Thumbnail &amp; Poster</h3><p>Capas que chamam o clique e posters de divulgação.</p></div></div>
-      </div>
+  <section id="videos">
+    <h2>Vídeos</h2>
+    <p class="sub">Dá o play direto aqui. Os vídeos são curtos, de 10 segundos a 1 minuto.</p>
+    <div class="grid">
+      <div class="vid"><video controls preload="none" playsinline poster="midia/capas/mmv-03.jpg" src="midia/mmv/mmv-03.mp4"></video><div class="info">MMV 1<span>0:36</span></div></div>
+      <div class="vid"><video controls preload="none" playsinline poster="midia/capas/mmv-04.jpg" src="midia/mmv/mmv-04.mp4"></video><div class="info">MMV 2<span>0:45</span></div></div>
+      <div class="vid"><video controls preload="none" playsinline poster="midia/capas/mmv-05.jpg" src="midia/mmv/mmv-05.mp4"></video><div class="info">MMV 3<span>0:56</span></div></div>
+      <div class="vid"><video controls preload="none" playsinline poster="midia/capas/mmv-06.jpg" src="midia/mmv/mmv-06.mp4"></video><div class="info">MMV 4<span>0:21</span></div></div>
+      <div class="vid"><video controls preload="none" playsinline poster="midia/capas/mmv-08.jpg" src="midia/mmv/mmv-08.mp4"></video><div class="info">MMV 5<span>0:30</span></div></div>
+      <div class="vid"><video controls preload="none" playsinline poster="midia/capas/mmv-09.jpg" src="midia/mmv/mmv-09.mp4"></video><div class="info">MMV 6<span>0:09</span></div></div>
+      <div class="vid"><video controls preload="none" playsinline poster="midia/capas/amv-01.jpg" src="midia/amv/amv-01.mp4"></video><div class="info">AMV<span>0:52</span></div></div>
     </div>
   </section>
 
-  <section id="trabalhos">
-    <div class="wrap">
-      <div class="head reveal">
-        <div>
-          <p class="kicker">Portfólio</p>
-          <h2>Trabalhos selecionados</h2>
-        </div>
-        <div class="filters" role="tablist">
-          <button class="on" data-f="todos">Todos</button>
-          <button data-f="mmv">MMV</button>
-          <button data-f="amv">AMV</button>
-          <button data-f="estetica">Estética</button>
-        </div>
-      </div>
-      <div class="grid" id="grid"></div>
-      <div class="more">
-        <a class="btn btn-ghost" href="https://drive.google.com/drive/folders/1kwpbWrGybhAyMcZIsQZHupuuossqiZsX?usp=sharing" target="_blank" rel="noopener">
-          Portfólio completo no Google Drive
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-        </a>
-      </div>
+  <section id="esteticas">
+    <h2>Estéticas</h2>
+    <p class="sub">Frames de algumas edições. Clica para ver em tamanho cheio.</p>
+    <div class="shots">
+      <a href="midia/estetica/estetica-01.png" target="_blank"><img src="midia/estetica/estetica-01.png" alt="Estética 1" loading="lazy"></a>
+      <a href="midia/estetica/estetica-02.png" target="_blank"><img src="midia/estetica/estetica-02.png" alt="Estética 2" loading="lazy"></a>
+      <a href="midia/estetica/estetica-03.png" target="_blank"><img src="midia/estetica/estetica-03.png" alt="Estética 3" loading="lazy"></a>
+      <a href="midia/estetica/estetica-04.png" target="_blank"><img src="midia/estetica/estetica-04.png" alt="Estética 4" loading="lazy"></a>
+      <a href="midia/estetica/estetica-05.webp" target="_blank"><img src="midia/estetica/estetica-05.webp" alt="Estética 5" loading="lazy"></a>
+      <a href="midia/estetica/estetica-06.webp" target="_blank"><img src="midia/estetica/estetica-06.webp" alt="Estética 6" loading="lazy"></a>
+      <a href="midia/estetica/estetica-07.png" target="_blank"><img src="midia/estetica/estetica-07.png" alt="Estética 7" loading="lazy"></a>
     </div>
   </section>
 
   <section id="precos">
-    <div class="wrap">
-      <div class="head reveal">
-        <div>
-          <p class="kicker">Preços</p>
-          <h2>Tabela de valores</h2>
-        </div>
-        <p>Valores por serviço. Para projetos maiores ou fora da tabela, é só pedir um orçamento.</p>
+    <h2>Preços</h2>
+    <p class="sub">Se o que você quer não está aqui, me pergunta.</p>
+    <div class="prices">
+      <div class="box">
+        <h3>Edição</h3>
+        <div class="row"><span>MMV<small>ou R$ 2,50 por segundo</small></span><b>R$ 150/min</b></div>
+        <div class="row"><span>AMV<small>ou R$ 1,50 por segundo</small></span><b>R$ 90/min</b></div>
+        <div class="row"><span>Estética de vídeo</span><b>R$ 15</b></div>
+        <div class="row"><span>Vídeo comum (não geek)<small>até 8 min, ou R$ 12,50 por minuto</small></span><b>R$ 100</b></div>
       </div>
-      <div class="plans">
-        <div class="plan feat reveal">
-          <h3>Edição <small>Principal</small></h3>
-          <p>MMV, AMV, estéticas e edição geral.</p>
-          <div class="line"><span>MMV<em>ou R$ 2,50 por segundo</em></span><b>R$ 150<sub>/min</sub></b></div>
-          <div class="line"><span>AMV<em>ou R$ 1,50 por segundo</em></span><b>R$ 90<sub>/min</sub></b></div>
-          <div class="line"><span>Estética de vídeo<em>por estética</em></span><b>R$ 15</b></div>
-          <div class="line"><span>Edição de vídeo (não-geek)<em>até 8 min · ou R$ 12,50 por minuto</em></span><b>R$ 100</b></div>
-        </div>
-        <div class="plan reveal">
-          <h3>Ilustração</h3>
-          <p>Arte digital de personagens.</p>
-          <div class="line"><span>Foto de perfil<em>por ilustração</em></span><b>R$ 25</b></div>
-          <div class="line"><span>Personagem completo<em>por ilustração</em></span><b>R$ 45</b></div>
-        </div>
-        <div class="plan reveal">
-          <h3>Design</h3>
-          <p>Peças gráficas para divulgação.</p>
-          <div class="line"><span>Thumbnail<em>por design</em></span><b>R$ 40</b></div>
-          <div class="line"><span>Poster<em>por design</em></span><b>R$ 50</b></div>
-        </div>
+      <div class="box">
+        <h3>Ilustração</h3>
+        <div class="row"><span>Foto de perfil</span><b>R$ 25</b></div>
+        <div class="row"><span>Personagem completo</span><b>R$ 45</b></div>
+        <h3 style="margin-top:1.2rem">Design</h3>
+        <div class="row"><span>Thumbnail</span><b>R$ 40</b></div>
+        <div class="row"><span>Poster</span><b>R$ 50</b></div>
       </div>
-      <div class="promo reveal">
-        <strong>20% OFF</strong>
-        <p>Na sua <b>primeira comissão</b> comigo você recebe 20% de desconto em qualquer pedido.</p>
-        <a class="btn btn-primary" href="#contato">Quero aproveitar</a>
-      </div>
+    </div>
+    <div class="promo">É a sua primeira vez comigo? Você ganha <b>20% de desconto</b> em qualquer pedido.</div>
+  </section>
+
+  <section id="contato" class="contato">
+    <h2>Contato</h2>
+    <p>Me manda a música, o anime ou mangá e o prazo. Com isso eu já consigo te passar o valor.</p>
+    <div class="links">
+      <a class="btn zap" href="https://wa.me/554796240480" target="_blank" rel="noopener">WhatsApp</a>
+      <span class="num">+55 47 9624-0480</span>
     </div>
   </section>
 
-  <section id="contato" class="cta">
-    <div class="wrap reveal">
-      <p class="kicker">Contato</p>
-      <h2>Vamos tirar o seu projeto do papel?</h2>
-      <p>Me conte a ideia, a música e o prazo. Eu respondo com a proposta.</p>
-      <!-- Troque o href abaixo pelo seu contato (Discord, Instagram, e-mail...) -->
-      <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1kwpbWrGybhAyMcZIsQZHupuuossqiZsX?usp=sharing" target="_blank" rel="noopener">Ver portfólio completo</a>
-    </div>
-  </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>© <span id="ano"></span> Flua Fox · Ethan M.</span>
-    <span>Edição · Ilustração · Design</span>
-  </div>
+  <div class="wrap">Flua Fox · Ethan M.</div>
 </footer>
 
-<div class="modal" id="modal" aria-hidden="true">
-  <div class="box">
-    <button class="close" aria-label="Fechar">✕</button>
-    <div id="mbody"></div>
-    <p class="cap" id="mcap"></p>
-  </div>
-</div>
-
-<script>
-/*
-  LISTA DE TRABALHOS
-  - Para vídeo local:   { tipo:"mmv", titulo:"...", video:"midia/mmv/arquivo.mp4" }
-  - Para vídeo no YouTube (recomendado para arquivos grandes):
-                        { tipo:"mmv", titulo:"...", youtube:"ID_DO_VIDEO" }
-  - Para imagem:        { tipo:"estetica", titulo:"...", img:"midia/estetica/arquivo.png" }
-  Itens cujo vídeo não carregar são escondidos automaticamente.
-*/
-const TRABALHOS = [
-  { tipo:"mmv", titulo:"MMV 01", video:"midia/mmv/mmv-01.mp4" },
-  { tipo:"mmv", titulo:"MMV 02", video:"midia/mmv/mmv-02.mp4" },
-  { tipo:"mmv", titulo:"MMV 03", video:"midia/mmv/mmv-03.mp4" },
-  { tipo:"mmv", titulo:"MMV 04", video:"midia/mmv/mmv-04.mp4" },
-  { tipo:"mmv", titulo:"MMV 05", video:"midia/mmv/mmv-05.mp4" },
-  { tipo:"mmv", titulo:"MMV 06", video:"midia/mmv/mmv-06.mp4" },
-  { tipo:"mmv", titulo:"MMV 07", video:"midia/mmv/mmv-07.mov" },
-  { tipo:"mmv", titulo:"MMV 08", video:"midia/mmv/mmv-08.mp4" },
-  { tipo:"mmv", titulo:"MMV 09", video:"midia/mmv/mmv-09.mp4" },
-  { tipo:"amv", titulo:"AMV 01", video:"midia/amv/amv-01.mp4" },
-  { tipo:"estetica", titulo:"Estética 01", img:"midia/estetica/estetica-01.png" },
-  { tipo:"estetica", titulo:"Estética 02", img:"midia/estetica/estetica-02.png" },
-  { tipo:"estetica", titulo:"Estética 03", img:"midia/estetica/estetica-03.png" },
-  { tipo:"estetica", titulo:"Estética 04", img:"midia/estetica/estetica-04.png" },
-  { tipo:"estetica", titulo:"Estética 05", img:"midia/estetica/estetica-05.webp" },
-  { tipo:"estetica", titulo:"Estética 06", img:"midia/estetica/estetica-06.webp" },
-  { tipo:"estetica", titulo:"Estética 07", img:"midia/estetica/estetica-07.png" },
-];
-
-const NOMES = { mmv:"MMV", amv:"AMV", estetica:"Estética" };
-const grid = document.getElementById('grid');
-const playIcon = '<div class="play"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></div>';
-
-function card(t){
-  const el = document.createElement('article');
-  el.className = 'item'; el.dataset.tipo = t.tipo; el.tabIndex = 0;
-  let thumb;
-  if (t.youtube) {
-    thumb = `<img src="https://i.ytimg.com/vi/${t.youtube}/hqdefault.jpg" alt="${t.titulo}" loading="lazy">${playIcon}`;
-  } else if (t.video) {
-    thumb = `<video src="${t.video}#t=1" muted playsinline preload="metadata"></video>${playIcon}`;
-  } else {
-    thumb = `<img src="${t.img}" alt="${t.titulo}" loading="lazy">`;
-  }
-  el.innerHTML = `<div class="thumb">${thumb}</div>
-    <div class="meta"><h3>${t.titulo}</h3><span class="badge ${t.tipo}">${NOMES[t.tipo]}</span></div>`;
-
-  const v = el.querySelector('video');
-  if (v) {
-    v.addEventListener('error', () => { el.remove(); contar(); });
-    el.addEventListener('mouseenter', () => { v.play().catch(()=>{}); });
-    el.addEventListener('mouseleave', () => { v.pause(); });
-  }
-  const img = el.querySelector('img');
-  if (img && !t.youtube) img.addEventListener('error', () => { el.remove(); contar(); });
-
-  const abrir = () => openModal(t);
-  el.addEventListener('click', abrir);
-  el.addEventListener('keydown', e => { if (e.key === 'Enter') abrir(); });
-  return el;
-}
-TRABALHOS.forEach(t => grid.appendChild(card(t)));
-
-function contar(){
-  const n = tipo => grid.querySelectorAll(`[data-tipo="${tipo}"]`).length;
-  document.getElementById('st-mmv').textContent = n('mmv');
-  document.getElementById('st-amv').textContent = n('amv');
-  document.getElementById('st-est').textContent = n('estetica');
-}
-
-// filtros
-document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.filters button').forEach(x => x.classList.remove('on'));
-  b.classList.add('on');
-  const f = b.dataset.f;
-  grid.querySelectorAll('.item').forEach(it => it.style.display = (f === 'todos' || it.dataset.tipo === f) ? '' : 'none');
-}));
-
-// modal
-const modal = document.getElementById('modal'), mbody = document.getElementById('mbody'), mcap = document.getElementById('mcap');
-function openModal(t){
-  if (t.youtube) mbody.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${t.youtube}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${t.titulo}"></iframe>`;
-  else if (t.video) mbody.innerHTML = `<video src="${t.video}" controls autoplay playsinline></video>`;
-  else mbody.innerHTML = `<img src="${t.img}" alt="${t.titulo}">`;
-  mcap.textContent = `${t.titulo} · ${NOMES[t.tipo]}`;
-  modal.classList.add('on'); modal.setAttribute('aria-hidden','false');
-  document.body.style.overflow = 'hidden';
-}
-function closeModal(){
-  modal.classList.remove('on'); modal.setAttribute('aria-hidden','true');
-  mbody.innerHTML = ''; document.body.style.overflow = '';
-}
-modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('.close')) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-// animação ao rolar
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:.12 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-document.getElementById('ano').textContent = new Date().getFullYear();
-</script>
 </body>
 </html>
