@@ -20,6 +20,20 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Vídeos em 2 colunas, com a coluna do mascote à direita.
 - Nova cor `--blue: #7d9cc9`.
 
+### Adicionado (guias, Drive e animações)
+- Guias fixas no topo: Início, Vídeos, Estéticas, Preços e Pedido. Cada uma mostra só a sua seção, com um marcador deslizante e o endereço mudando (`#videos` etc.).
+- O link do Google Drive voltou ao site: botão "Drive ↗" nas guias e o cartão "Tem mais no Drive" no fim dos vídeos.
+- Botão "Ver vídeos" na capa.
+- Animações suaves:
+  - entrada de cada guia;
+  - itens surgindo em sequência;
+  - título da capa subindo e foto com zoom lento;
+  - blocos de cor caindo;
+  - o Fox flutuando e os balões pulsando;
+  - hover nos cartões, vídeos e estéticas;
+  - opções do pedido surgindo ao trocar de setor e o total pulsando.
+- Respeita `prefers-reduced-motion`.
+
 ### Adicionado (pedido pelo WhatsApp)
 - A seção "Fazer pedido" substitui "Contato":
   - o cliente escolhe os serviços e as quantidades, e preenche nome, música, anime/mangá, prazo e observações;

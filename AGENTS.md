@@ -48,7 +48,22 @@ O portfólio do **Flua Fox (Ethan M.)**, editor de MMV/AMV, ilustrador e designe
   - três figurinhas com moldura branca e leve rotação, mais o chibi recortado embaixo, com balão "me chama!" que leva ao WhatsApp;
   - no celular, a coluna vira uma faixa horizontal acima dos vídeos;
   - só o `fox-chibi.png` tem fundo transparente. Os outros precisam de moldura.
-- **Visual simples.** Poucas seções, sem animações chamativas, sem modal e sem filtros.
+- **Navegação por guias** fixas no topo (`nav.guias`): Início, Vídeos, Estéticas, Preços e Pedido, mais o botão "Drive ↗".
+  - Cada guia mostra um painel (`.painel`, com o `id` igual ao `#` do endereço) e esconde os outros.
+  - Um marcador claro desliza até a guia ativa.
+  - Links internos como `href="#contato"` trocam de guia sozinhos.
+  - Sem JavaScript, todas as seções aparecem em sequência.
+- **Google Drive:** o portfólio completo fica em `https://drive.google.com/drive/folders/1kwpbWrGybhAyMcZIsQZHupuuossqiZsX?usp=sharing`. O link aparece na guia "Drive" e no cartão "Tem mais no Drive", no fim da grade de vídeos.
+- **Animações suaves e fluidas**, pedidas pelo dono:
+  - troca de guia com fade e subida;
+  - itens entrando em sequência (`.surge` com `--i`);
+  - o "Flua Fox" da capa subindo e a foto da capa com zoom lento;
+  - o Fox flutuando;
+  - hover que levanta os cartões;
+  - o total do pedido pulsando quando muda.
+  - Use curvas `cubic-bezier(.2,.7,.2,1)` e durações entre 0,3 e 0,8 s. Nada piscando nem girando.
+  - Tudo é desligado com `prefers-reduced-motion`.
+- **Visual simples.** Poucas seções, sem modal e sem filtros.
 - **JavaScript só no formulário de pedido** (seção `id="contato"`, no `<script>` do fim do `index.html`):
   - funciona **por setor**: primeiro o cliente escolhe Edição, Ilustração ou Design (`name="setor"`), e só então aparecem as opções e os campos de detalhe daquele setor. Os elementos com `data-setor="..."` só aparecem no setor correspondente;
   - o cliente preenche a quantidade de cada serviço (segundos para MMV e AMV, minutos para vídeo comum, unidades para o resto);

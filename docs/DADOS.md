@@ -23,7 +23,7 @@ O personagem do Flua Fox: pelo azul, cabelo verde, olhos verdes, camiseta ou mol
 
 - **WhatsApp:** +55 47 9624-0480 → link `https://wa.me/554796240480`
   - Não está confirmado se o número tem o 9 na frente (47 9 9624-0480). Se tiver, o link vira `https://wa.me/5547996240480`.
-- **Portfólio antigo no Google Drive** (não aparece no site atual): https://drive.google.com/drive/folders/1kwpbWrGybhAyMcZIsQZHupuuossqiZsX?usp=sharing
+- **Portfólio completo no Google Drive** (aparece na guia "Drive" e no cartão do fim dos vídeos): https://drive.google.com/drive/folders/1kwpbWrGybhAyMcZIsQZHupuuossqiZsX?usp=sharing
 
 ## Preços (tabela original do Flua Fox)
 
