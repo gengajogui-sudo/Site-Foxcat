@@ -27,6 +27,14 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - o total estimado aparece na hora;
   - o botão abre o WhatsApp com a mensagem personalizada pronta.
 - O botão da capa virou "Fazer pedido", e o menu "Contato" virou "Pedido".
+- O pedido agora é **por setor**:
+  - **1)** o cliente escolhe o tipo (Edição, Ilustração ou Design);
+  - **2)** aparecem só as opções daquele tipo;
+  - **3)** aparecem os detalhes do tipo:
+    - Edição: música e anime/mangá;
+    - Ilustração: personagem e estilo/pose;
+    - Design: tema/título e onde vai usar.
+  - A mensagem diz qual é o tipo do pedido.
 
 ### Publicado
 - Em 2026-12-14 o repositório ficou **público** e o GitHub Pages foi ativado (branch `main`, pasta `/`). Site no ar: https://gengajogui-sudo.github.io/Site-Foxcat/
