@@ -7,7 +7,7 @@ Leia este arquivo antes de mexer em qualquer coisa. Ele vale para IAs (Claude, C
 O portfólio do **Flua Fox (Ethan M.)**, editor de MMV/AMV, ilustrador e designer. É um site estático, num único `index.html`, sem framework e sem build.
 
 - Repositório: https://github.com/gengajogui-sudo/Site-Foxcat (branch `main`)
-- Endereço (depois de ativar o Pages): https://gengajogui-sudo.github.io/Site-Foxcat/
+- Site no ar (GitHub Pages, branch `main`, pasta `/`): https://gengajogui-sudo.github.io/Site-Foxcat/. O repositório é **público**, então tudo que subir fica visível. Cada push atualiza o site em 1 a 2 minutos.
 - Pasta local: `Documentos\Site-Foxcat`
 
 ## Mapa dos arquivos
