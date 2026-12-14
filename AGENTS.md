@@ -48,7 +48,11 @@ O portfólio do **Flua Fox (Ethan M.)**, editor de MMV/AMV, ilustrador e designe
   - três figurinhas com moldura branca e leve rotação, mais o chibi recortado embaixo, com balão "me chama!" que leva ao WhatsApp;
   - no celular, a coluna vira uma faixa horizontal acima dos vídeos;
   - só o `fox-chibi.png` tem fundo transparente. Os outros precisam de moldura.
-- **Visual simples.** Poucas seções, sem animações chamativas, sem modal, sem filtros e sem JavaScript.
+- **Visual simples.** Poucas seções, sem animações chamativas, sem modal e sem filtros.
+- **JavaScript só no formulário de pedido** (seção `id="contato"`, no `<script>` do fim do `index.html`):
+  - o cliente preenche a quantidade de cada serviço (segundos para MMV e AMV, minutos para vídeo comum, unidades para o resto);
+  - o script soma os valores, aplica 20% de desconto se marcar "primeira comissão" e monta o link `wa.me/554796240480?text=...` com a mensagem pronta;
+  - **os preços do formulário ficam no `data-preco` de cada campo.** Se um preço mudar, mude na tabela de preços, no `data-preco` e em `docs/DADOS.md`.
 - **Cores sóbrias**, roxo e verde **sem neon**. Use só as variáveis de `:root` no `index.html`:
   - fundo `#141218`, cartão `#1c1a22`, borda `#2e2a36`
   - texto `#ebe7ee`, texto secundário `#a29cab`

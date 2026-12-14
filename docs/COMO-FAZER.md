@@ -41,7 +41,9 @@ Abra o `index.html` com dois cliques.
 2. Mude no `index.html`:
    - Preços: seção `id="precos"`.
    - Textos: `class="intro"` e a seção `id="contato"`.
-   - WhatsApp: busque `wa.me`. Aparece 2 vezes, mais o número escrito na seção de contato.
+   - WhatsApp: busque `554796240480`. Aparece nos links `wa.me`, na variável `ZAP` do `<script>` e no número escrito na seção de pedido.
+   - Preço: mude na tabela (`id="precos"`) **e** no `data-preco` do campo correspondente do formulário de pedido.
+   - Mensagem automática do WhatsApp: está na função `atualizar()` do `<script>` no fim do `index.html`.
 3. Anote no `CHANGELOG.md`.
 
 ## Mudar cores

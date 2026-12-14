@@ -20,6 +20,14 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Vídeos em 2 colunas, com a coluna do mascote à direita.
 - Nova cor `--blue: #7d9cc9`.
 
+### Adicionado (pedido pelo WhatsApp)
+- A seção "Fazer pedido" substitui "Contato":
+  - o cliente escolhe os serviços e as quantidades, e preenche nome, música, anime/mangá, prazo e observações;
+  - pode marcar "primeira comissão" para ganhar 20% de desconto;
+  - o total estimado aparece na hora;
+  - o botão abre o WhatsApp com a mensagem personalizada pronta.
+- O botão da capa virou "Fazer pedido", e o menu "Contato" virou "Pedido".
+
 ### Publicado
 - Em 2026-12-14 o repositório ficou **público** e o GitHub Pages foi ativado (branch `main`, pasta `/`). Site no ar: https://gengajogui-sudo.github.io/Site-Foxcat/
 - O Vercel (`sitefoxcat.vercel.app`) estava preso no deploy `ec69a69`. O deploy `c53e44a` foi promovido para produção manualmente.

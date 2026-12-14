@@ -115,6 +115,30 @@
   .contato .links{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
   .contato .num{font-weight:500}
   footer{border-top:1px solid var(--line);padding:1.6rem 0;color:var(--muted);font-size:.85rem}
+
+  /* pedido */
+  .pedido{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.4rem;display:grid;gap:1.4rem}
+  .itens{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.6rem}
+  .item{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;cursor:text;transition:border-color .2s,background .2s}
+  .item small{display:block;color:var(--muted);font-size:.8rem}
+  .item.on{border-color:var(--green);background:rgba(143,180,154,.07)}
+  .campo{display:flex;align-items:center;gap:.4rem;color:var(--muted);font-size:.85rem;white-space:nowrap}
+  .pedido input,.pedido textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem .65rem;width:100%}
+  .pedido input:focus,.pedido textarea:focus{outline:none;border-color:var(--purple-soft)}
+  .campo input{width:5.2rem;text-align:right}
+  .extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem}
+  .extras label{display:grid;gap:.3rem;font-size:.88rem;color:var(--muted)}
+  .extras .full{grid-column:1/-1}
+  .extras textarea{resize:vertical}
+  .extras .check{grid-column:1/-1;display:flex;align-items:center;gap:.6rem;color:var(--text);font-size:.95rem;cursor:pointer}
+  .extras .check input{width:1.1rem;height:1.1rem;accent-color:var(--green)}
+  .resumo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+  .resumo .rotulo{display:block;color:var(--muted);font-size:.85rem}
+  .resumo strong{font-family:"Inter Tight",Inter,sans-serif;font-size:2rem;font-weight:800;letter-spacing:-.02em}
+  .resumo .desc{display:block;color:var(--green);font-size:.85rem}
+  .aviso{color:var(--muted);font-size:.85rem;margin:-.6rem 0 0}
+  .direto{margin-top:1.2rem;color:var(--muted);font-size:.92rem}
+  .direto a{color:var(--text)}
 </style>
 </head>
 <body>
@@ -128,13 +152,13 @@
       <a href="#videos">Vídeos</a>
       <a href="#esteticas">Estéticas</a>
       <a href="#precos">Preços</a>
-      <a href="#contato">Contato</a>
+      <a href="#contato">Pedido</a>
     </nav>
   </div>
   <div class="meio">
     <div>
       <p>Oi, eu sou o <b>Flua Fox</b>, ou Ethan. Edito <b>MMV</b> e <b>AMV</b>, e também faço ilustração, thumbnail e poster.</p>
-      <a class="btn zap" href="https://wa.me/554796240480" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn zap" href="#contato">Fazer pedido</a>
     </div>
   </div>
   <h1>Flua Fox</h1>
@@ -216,12 +240,42 @@
   </section>
 
   <section id="contato" class="contato">
-    <h2>Contato</h2>
-    <p>Me manda a música, o anime ou mangá e o prazo. Com isso eu já consigo te passar o valor.</p>
-    <div class="links">
-      <a class="btn zap" href="https://wa.me/554796240480" target="_blank" rel="noopener">WhatsApp</a>
-      <span class="num">+55 47 9624-0480</span>
-    </div>
+    <h2>Fazer pedido</h2>
+    <p>Escolhe o que você quer. Quando clicar no botão, o WhatsApp abre com a mensagem pronta, é só enviar. O valor aqui é uma estimativa e a gente acerta os detalhes na conversa.</p>
+
+    <form id="pedido" class="pedido" onsubmit="return false">
+      <div class="itens">
+        <label class="item"><span>MMV<small>R$ 2,50 por segundo</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="MMV" data-preco="2.5" data-un="s" placeholder="0"> seg</span></label>
+        <label class="item"><span>AMV<small>R$ 1,50 por segundo</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="AMV" data-preco="1.5" data-un="s" placeholder="0"> seg</span></label>
+        <label class="item"><span>Estética de vídeo<small>R$ 15 cada</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="Estética de vídeo" data-preco="15" data-un="x" placeholder="0"> un.</span></label>
+        <label class="item"><span>Vídeo comum (não geek)<small>R$ 12,50 por minuto · 8 min = R$ 100</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="Edição de vídeo (não geek)" data-preco="12.5" data-un="min" placeholder="0"> min</span></label>
+        <label class="item"><span>Ilustração: foto de perfil<small>R$ 25 cada</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="Ilustração de foto de perfil" data-preco="25" data-un="x" placeholder="0"> un.</span></label>
+        <label class="item"><span>Ilustração: personagem completo<small>R$ 45 cada</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="Ilustração de personagem completo" data-preco="45" data-un="x" placeholder="0"> un.</span></label>
+        <label class="item"><span>Thumbnail<small>R$ 40 cada</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="Thumbnail" data-preco="40" data-un="x" placeholder="0"> un.</span></label>
+        <label class="item"><span>Poster<small>R$ 50 cada</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="Poster" data-preco="50" data-un="x" placeholder="0"> un.</span></label>
+      </div>
+
+      <div class="extras">
+        <label>Seu nome<input type="text" id="p-nome" placeholder="opcional"></label>
+        <label>Música<input type="text" id="p-musica" placeholder="nome ou link"></label>
+        <label>Anime ou mangá<input type="text" id="p-obra" placeholder="ex.: Blue Lock"></label>
+        <label>Prazo<input type="text" id="p-prazo" placeholder="ex.: até dia 20"></label>
+        <label class="full">Mais alguma coisa?<textarea id="p-obs" rows="2" placeholder="ideia, referência, estilo..."></textarea></label>
+        <label class="check"><input type="checkbox" id="p-primeira"> É a minha primeira comissão com você (20% off)</label>
+      </div>
+
+      <div class="resumo">
+        <div>
+          <span class="rotulo">Total estimado</span>
+          <strong id="p-total">R$ 0,00</strong>
+          <span id="p-desc" class="desc"></span>
+        </div>
+        <a id="p-enviar" class="btn zap" href="https://wa.me/554796240480" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+      </div>
+      <p id="p-aviso" class="aviso">Escolhe pelo menos um item, ou clica no botão para só conversar.</p>
+    </form>
+
+    <p class="direto">Prefere falar direto? <a href="https://wa.me/554796240480" target="_blank" rel="noopener">+55 47 9624-0480</a></p>
   </section>
 
 </main>
@@ -229,6 +283,60 @@
 <footer>
   <div class="wrap">Flua Fox · Ethan M.</div>
 </footer>
+
+<script>
+// Monta a mensagem do pedido e o link do WhatsApp. Preços ficam nos data-preco de cada campo.
+(function () {
+  var ZAP = '554796240480';
+  var form = document.getElementById('pedido');
+  var campos = form.querySelectorAll('.itens input');
+  var link = document.getElementById('p-enviar');
+  var aviso = document.getElementById('p-aviso');
+  var real = function (v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  var val = function (id) { return document.getElementById(id).value.trim(); };
+
+  function atualizar() {
+    var linhas = [], subtotal = 0;
+    campos.forEach(function (c) {
+      var q = Math.max(0, Math.floor(Number(c.value) || 0));
+      c.closest('.item').classList.toggle('on', q > 0);
+      if (!q) return;
+      var preco = q * Number(c.dataset.preco);
+      subtotal += preco;
+      var qtd = c.dataset.un === 's' ? q + ' segundos' : c.dataset.un === 'min' ? q + ' min' : q + 'x';
+      linhas.push('• ' + c.dataset.nome + ' (' + qtd + '): ' + real(preco));
+    });
+
+    var primeira = document.getElementById('p-primeira').checked;
+    var desconto = primeira ? subtotal * 0.2 : 0;
+    var total = subtotal - desconto;
+    document.getElementById('p-total').textContent = real(total);
+    document.getElementById('p-desc').textContent = desconto ? 'com 20% de desconto (−' + real(desconto) + ')' : '';
+    aviso.style.display = linhas.length ? 'none' : '';
+
+    var nome = val('p-nome');
+    var msg = 'Oi, Flua Fox! ' + (nome ? 'Aqui é ' + nome + '. ' : '') + 'Vim pelo seu site';
+    if (linhas.length) {
+      msg += ' e quero fazer um pedido:\n\n' + linhas.join('\n');
+      if (desconto) msg += '\n\nSubtotal: ' + real(subtotal) + '\nDesconto de primeira comissão (20%): −' + real(desconto);
+      msg += '\nTotal estimado: ' + real(total);
+    } else {
+      msg += ' e queria conversar sobre uma edição.';
+    }
+    var extras = [['Música', val('p-musica')], ['Anime/mangá', val('p-obra')], ['Prazo', val('p-prazo')], ['Observações', val('p-obs')]]
+      .filter(function (e) { return e[1]; })
+      .map(function (e) { return e[0] + ': ' + e[1]; });
+    if (extras.length) msg += '\n\n' + extras.join('\n');
+    if (primeira && !linhas.length) msg += '\n\nÉ a minha primeira comissão com você.';
+
+    link.href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(msg);
+  }
+
+  form.addEventListener('input', atualizar);
+  form.addEventListener('change', atualizar);
+  atualizar();
+})();
+</script>
 
 </body>
 </html>
