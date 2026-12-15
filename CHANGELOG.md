@@ -12,6 +12,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - **Assistente:** colar a chave `GEMINI_API_KEY` no Vercel e fazer um deploy novo (veja `docs/COMO-FAZER.md`). Sem ela, o assistente responde "Não consegui responder agora".
 - **Fox:** conferir no celular de verdade (toque, arraste, placa, lápis nos campos). Foi testado no navegador do app, em 1280 × 800 e 390 × 844. O modo "reduzir movimento" foi conferido só no código.
 
+### Corrigido (auditoria de 14/12/2026)
+- **O Fox e a pílula não cobrem mais o pedido.** O resumo do pedido (total e botão "Enviar pedido no WhatsApp") ganhou `data-fox-evitar`. Parado ou jogando notas, o Fox sai de cima dele. No celular, a pílula "dúvidas? fala comigo" some enquanto estaria sobre o resumo e volta ao rolar. Testado em 390 × 844 em toda a rolagem do pedido e em 1280 × 800 ao entrar em Pedido: nenhuma sobreposição.
+- **O Fox não cobre mais o campo vizinho ao escrever.** Ao escrever ou se pendurar num campo, ele escolhe acima, abaixo ou ao lado, onde cobrir menos os outros campos. Testado nos campos de Ilustração; resta uma sobreposição pequena no campo "Mais alguma coisa?", que ocupa a largura toda.
+- **Assistente mais protegido contra abuso.** A função recusa chamadas sem `Origin` (scripts fora do navegador) e limita cada IP a 20 perguntas a cada 10 minutos (o limite vale por instância do Vercel). Testado localmente com a função simulada.
+- **Assistente com menos erros.** Se o Gemini estiver sobrecarregado (503), a função tenta mais uma vez. Se o Gemini bloquear a resposta, o visitante recebe uma recusa educada no idioma dele, em vez de erro. O "erro 502" visto na auditoria foi um 503 do Gemini (log do Vercel).
+- Pendente: um teto de gasto no Google Cloud, feito pelo dono (veja `docs/COMO-FAZER.md`).
+
 ### Adicionado (inglês e espanhol)
 - Seletor **PT / EN / ES** no topo. O site inteiro troca de idioma: guias, capa, vídeos, estéticas, preços, formulário de pedido, chat e os textos de acessibilidade.
 - A escolha fica salva no navegador; na primeira visita vale o idioma do navegador. Links com `?lang=en` ou `?lang=es` já abrem no idioma.
@@ -20,7 +27,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - O assistente responde no idioma escolhido (`api/assistente.js` recebe o idioma junto com a pergunta).
 - As traduções ficam em `idioma/textos.js`. Sem JavaScript, o site aparece em português.
 - **Atenção:** em celulares baixos (ex.: 390 × 844), em inglês e espanhol o texto da capa ocupa uma linha a mais. Os botões da capa descem e a borda de baixo de "Place an order" ou "Hacer un pedido" fica sob a área de arrastar do Fox, numa faixa de 12 px. O resto do botão funciona.
-- **Conferir depois do deploy:** a resposta do assistente em inglês e espanhol (a função não foi testada localmente, porque o PC não tem Node).
+- Conferido depois do deploy: o assistente respondeu certo em português, inglês e espanhol.
 
 ### Mudado (Fox com movimentos novos)
 - O gato do assistente virou o **Fox** do pacote "Fox - Novos movimentos": `fox/fox-arte.js` e `fox/fox.js` substituem `assistente/gato.js`. O desenho é o mesmo, com 10 movimentos a mais.

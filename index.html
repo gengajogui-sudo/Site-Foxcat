@@ -243,6 +243,10 @@ document.documentElement.className = 'com-js';
   .assist-botao:focus-visible{outline:2px solid var(--purple-soft);outline-offset:3px}
   .assist-botao i{width:.55rem;height:.55rem;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(143,180,154,.3)}
   .assist.aberto .assist-botao i{background:var(--purple)}
+  /* some quando ficaria em cima do total e do botão do pedido (script do assistente) */
+  .assist-botao{transition:transform .3s cubic-bezier(.2,.7,.2,1),background .25s,opacity .25s}
+  .assist.recolhida .assist-botao{opacity:0;transform:translateY(10px);pointer-events:none}
+  .assist.recolhida .assist-botao:focus-visible{opacity:1;transform:none;pointer-events:auto}
   /* o Fox (fox/fox.js) cria o próprio canvas e a área de arrastar, fixos no body */
   canvas[data-fox-ator]{filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
   .fox-fixo{position:fixed;right:.5rem;bottom:3.6rem;width:130px;z-index:79;pointer-events:none}
@@ -440,7 +444,7 @@ document.documentElement.className = 'com-js';
         </div>
       </div>
 
-      <div class="resumo">
+      <div class="resumo" data-fox-evitar>
         <div>
           <span class="rotulo" data-t="resumo.total">Total estimado</span>
           <strong id="p-total">R$ 0,00</strong>
@@ -816,7 +820,31 @@ var mascote = null;
     caixa.classList.toggle('aberto', sim);
     botao.setAttribute('aria-expanded', sim ? 'true' : 'false');
     if (sim) texto.focus(); else botao.focus();
+    recolher();
   }
+
+  // A pílula fica fixa no canto. Quando ela estaria em cima do total e do botão do pedido
+  // (áreas data-fox-evitar, que o Fox também evita), ela some até o visitante rolar para longe.
+  var evitar = document.querySelectorAll('[data-fox-evitar]'), pendente = 0;
+  function recolher() {
+    pendente = 0;
+    var b = botao.getBoundingClientRect(), cobre = false;
+    if (!caixa.classList.contains('aberto')) for (var i = 0; i < evitar.length; i++) {
+      var r = evitar[i].getBoundingClientRect();
+      if (r.width && r.left < b.right + 8 && r.right > b.left - 8 && r.top < b.bottom + 8 && r.bottom > b.top - 8) { cobre = true; break; }
+    }
+    caixa.classList.toggle('recolhida', cobre);
+  }
+  function agendar() { if (!pendente) pendente = requestAnimationFrame(recolher); }
+  addEventListener('scroll', agendar, { passive: true });
+  addEventListener('resize', agendar);
+  addEventListener('hashchange', agendar);
+  // o resumo muda de altura quando se escolhe setor e itens
+  document.addEventListener('change', agendar);
+  document.addEventListener('input', agendar);
+  document.addEventListener('animationend', agendar);
+  if (window.ResizeObserver) new ResizeObserver(agendar).observe(document.body);
+  agendar();
 
   // Mostra a resposta aos poucos, e o Fox fala (falar(750) a cada trecho) enquanto o texto aparece.
   function escrever(el, resposta, fim) {

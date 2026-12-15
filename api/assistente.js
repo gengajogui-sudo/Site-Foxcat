@@ -19,6 +19,33 @@ const MAX_MENSAGENS = 12;
 const MAX_CARACTERES = 600;
 const MAX_TOKENS_RESPOSTA = 400;
 
+// Limite por visitante (IP): no máximo LIMITE_PEDIDOS perguntas a cada JANELA_MS.
+// Fica na memória da função, então vale por instância do Vercel: freia abuso simples, não um ataque grande.
+// Para garantir o custo, ponha também um teto de gasto no Google Cloud (ver docs/COMO-FAZER.md).
+const LIMITE_PEDIDOS = 20;
+const JANELA_MS = 10 * 60 * 1000;
+const pedidosPorIp = new Map();
+
+function passouDoLimite(req) {
+  const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'sem-ip';
+  const agora = Date.now();
+  const lista = (pedidosPorIp.get(ip) || []).filter(function (t) { return agora - t < JANELA_MS; });
+  lista.push(agora);
+  pedidosPorIp.set(ip, lista);
+  if (pedidosPorIp.size > 5000) {
+    // limpa visitantes antigos para a memória não crescer
+    for (const [chave, tempos] of pedidosPorIp) if (agora - tempos[tempos.length - 1] >= JANELA_MS) pedidosPorIp.delete(chave);
+  }
+  return lista.length > LIMITE_PEDIDOS;
+}
+
+// Quando o Gemini bloqueia a resposta (ex.: tentativa de manipulação), o visitante recebe isto.
+const RECUSA = {
+  pt: 'Só consigo ajudar com os serviços, os preços e os pedidos do Flua Fox. Quer fazer um orçamento?',
+  en: 'I can only help with Flua Fox’s services, prices and orders. Want a quote?',
+  es: 'Solo puedo ayudar con los servicios, los precios y los pedidos de Flua Fox. ¿Quieres un presupuesto?',
+};
+
 // O que o assistente sabe. Fonte: docs/DADOS.md. Se um preço mudar lá, mude aqui também.
 const INSTRUCOES = `Você é o assistente do site do Flua Fox (também chamado Ethan M.), um editor de vídeo brasileiro.
 Fale em primeira pessoa do plural ou como "o assistente do Flua Fox", de um jeito simpático, curto e direto (no máximo 4 frases). Sem frases de efeito.
@@ -65,9 +92,10 @@ function liberarOrigem(req, res) {
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   }
-  // Sem Origin = mesma origem (o navegador não manda em alguns casos) ou chamada fora do navegador.
-  // Com Origin de outro site = recusada.
-  return !origem || origemOk(origem);
+  // O navegador sempre manda Origin num POST feito pelo fetch do site. Sem Origin = chamada fora do
+  // navegador (script, curl): recusada. Com Origin de outro site = recusada.
+  // (Um script pode forjar o Origin; por isso também há o limite por IP.)
+  return !!origem && origemOk(origem);
 }
 
 function limparConversa(corpo) {
@@ -88,6 +116,10 @@ module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(permitido ? 204 : 403).end();
   if (!permitido) return res.status(403).json({ erro: 'origem não permitida' });
   if (req.method !== 'POST') return res.status(405).json({ erro: 'use POST' });
+  if (passouDoLimite(req)) {
+    res.setHeader('Retry-After', String(Math.round(JANELA_MS / 1000)));
+    return res.status(429).json({ erro: 'muitas perguntas agora' });
+  }
 
   const chave = process.env.GEMINI_API_KEY;
   if (!chave) return res.status(503).json({ erro: 'assistente sem chave configurada' });
@@ -101,17 +133,23 @@ module.exports = async function handler(req, res) {
   const modelo = process.env.GEMINI_MODEL || MODELO_PADRAO;
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(modelo) + ':generateContent';
 
+  const pedido = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': chave },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: INSTRUCOES + '\n\nIdioma: ' + IDIOMAS[idioma] }] },
+      contents: conversa,
+      generationConfig: { maxOutputTokens: MAX_TOKENS_RESPOSTA, temperature: 0.6 },
+    }),
+  };
+
   try {
-    const r = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': chave },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: INSTRUCOES + '\n\nIdioma: ' + IDIOMAS[idioma] }] },
-        contents: conversa,
-        generationConfig: { maxOutputTokens: MAX_TOKENS_RESPOSTA, temperature: 0.6 },
-      }),
-      signal: AbortSignal.timeout(20000),
-    });
+    let r = await fetch(url, { ...pedido, signal: AbortSignal.timeout(20000) });
+    // 503 = o Gemini está sobrecarregado (passa rápido). Tenta mais uma vez antes de desistir.
+    if (r.status === 503) {
+      await new Promise(function (ok) { setTimeout(ok, 1200); });
+      r = await fetch(url, { ...pedido, signal: AbortSignal.timeout(15000) });
+    }
     const dados = await r.json().catch(function () { return {}; });
     if (!r.ok) {
       // O erro detalhado fica só no log do Vercel; o navegador recebe uma mensagem genérica.
@@ -120,7 +158,11 @@ module.exports = async function handler(req, res) {
     }
     const partes = (((dados.candidates || [])[0] || {}).content || {}).parts || [];
     const texto = partes.map(function (p) { return p.text || ''; }).join('').trim();
-    if (!texto) return res.status(502).json({ erro: 'resposta vazia' });
+    // Sem texto = o Gemini bloqueou a resposta (filtro de segurança). Responde com uma recusa educada.
+    if (!texto) {
+      console.error('Gemini sem texto', JSON.stringify((dados.candidates || [])[0] || dados.promptFeedback || {}).slice(0, 300));
+      return res.status(200).json({ resposta: RECUSA[idioma] });
+    }
     return res.status(200).json({ resposta: texto });
   } catch (e) {
     console.error('Erro ao chamar o Gemini:', e && e.message);

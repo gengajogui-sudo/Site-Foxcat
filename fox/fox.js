@@ -2,7 +2,12 @@
 /* Site-Foxcat: acréscimos para guardar a posição escolhida pelo visitante (o resto é o original):
    - opção posicao: {x,y} de 0 a 1 para começar num lugar salvo;
    - opção aoSoltar(pos): chamada com {x,y} quando o Fox é solto depois de arrastado ou movido pelas setas,
-     e com null quando volta ao canto (voltar()). */
+     e com null quando volta ao canto (voltar()).
+   - opção evitar (padrão '[data-fox-evitar]'): áreas que o Fox não cobre quando está parado ou jogando
+     notas (ex.: o total e o botão do pedido). Ele vai para cima, para baixo ou para o lado, onde cobrir menos.
+   - ao escrever e ao se pendurar num campo, ele escolhe entre acima, abaixo e os lados do campo o lugar que
+     cobre menos outros controles (antes ficava sempre acima e podia tapar o campo vizinho).
+   As partes novas estão marcadas com "Site-Foxcat". */
 (function(root){
 'use strict';
 const time=()=>performance.now()/1000;
@@ -18,7 +23,7 @@ function visible(el){
 function montar(settings={}){
  if(!root.FoxArte)throw Error('Carregue fox-arte.js antes de fox.js');
  if(document.querySelector('[data-fox-ator]'))throw Error('Já existe um Fox nesta página.');
- const cfg={tamanho:152,bravoApos:6.5,intervalo:16,paineis:'[data-fox-painel]',campos:'[data-fox-escrita]',chat:'[data-fox-chat]',...settings};
+ const cfg={tamanho:152,bravoApos:6.5,intervalo:16,paineis:'[data-fox-painel]',campos:'[data-fox-escrita]',chat:'[data-fox-chat]',evitar:'[data-fox-evitar]',...settings};
  const life=new AbortController(),on=(el,name,fn,opts={})=>el?.addEventListener(name,fn,{...opts,signal:life.signal});
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const canvas=document.createElement('canvas'),btn=document.createElement('button');
@@ -178,29 +183,60 @@ function montar(settings={}){
   if(el instanceof HTMLTextAreaElement)width%=max(1,el.clientWidth-pad*2);
   return clamp(r.left+width+pad-el.scrollLeft,r.left+6,r.right-6)
  }
+ // Site-Foxcat: quanto o Fox (centro x,y, tamanho s) cobriria de outros controles e áreas a evitar.
+ // Sair da tela ou ficar sob o topo fixo (62 px) conta como cobrir muito.
+ const CONTROLES='input,textarea,button,select,a,[data-fox-reserva]';
+ function cobre(v,x,y,s,el){
+  const L=x-s*.3,R=x+s*.3,T=y-s*.42,B=y+s*.42;
+  let area=0;
+  if(L<v.left||R>v.right||T<v.top+62||B>v.bottom)area+=1e6;
+  for(const e of document.querySelectorAll(CONTROLES+(cfg.evitar?','+cfg.evitar:''))){
+   if(e===el||e===btn||el?.contains(e)||e.contains?.(el))continue;
+   const z=e.getBoundingClientRect();
+   if(!z.width||z.bottom<T||z.top>B||z.right<L||z.left>R)continue;
+   area+=max(0,min(R,z.right)-max(L,z.left))*max(0,min(B,z.bottom)-max(T,z.top))*(e.matches(cfg.evitar||'x-nada')?4:1);
+  }
+  return area
+ }
+ // Site-Foxcat: entre as opções, a que cobre menos (no empate, a primeira da lista).
+ function melhor(v,opcoes,s,el){
+  let escolha=opcoes[0],menor=Infinity;
+  for(const o of opcoes){const c=cobre(v,o.x,o.y,s,el);if(c<menor-1){menor=c;escolha=o}}
+  return escolha
+ }
+ // Site-Foxcat: parado ou jogando notas, sai de cima das áreas marcadas com data-fox-evitar.
+ function desviar(v,pt){
+  if(!cfg.evitar)return pt;
+  const s=v.size;
+  for(const e of document.querySelectorAll(cfg.evitar)){
+   if(!visible(e))continue;
+   const r=e.getBoundingClientRect();
+   if(!(pt.x+s*.3>r.left&&pt.x-s*.3<r.right&&pt.y+s*.42>r.top&&pt.y-s*.42<r.bottom))continue;
+   return melhor(v,[{x:pt.x,y:r.top-s*.46-4},{x:pt.x,y:r.bottom+s*.46+4},{x:r.right+s*.34+4,y:pt.y},{x:r.left-s*.34-4,y:pt.y},
+    {x:pt.x,y:pt.y}],s,null)
+  }
+  return pt
+ }
  function atField(el,v,t){
   const r=el.getBoundingClientRect(),a=script?t-script.t:10;
   let size=min(v.size*.87,140,r.width*1.12),x=r.right-size*.36;
   if(a<1.35){
    const del=script.del,q=ease(a/(del ? .24 : .19));
    const above=r.top-v.top>size*.96+14||r.top-v.top>v.bottom-r.bottom;
-   x=caret(el,r)+size*.1;
-   const y=above?r.top-size*.5-16:r.bottom+size*.5+4;
+   const cx=caret(el,r)+size*.1;
+   // Site-Foxcat: acima ou abaixo da caixa (o original escolhia só pelo espaço), ou ao lado, onde cobrir menos
+   const cima={x:cx,y:r.top-size*.5-16},baixo={x:cx,y:r.bottom+size*.5+4};
+   const lugar=melhor(v,[above?cima:baixo,above?baixo:cima,{x:r.right+size*.36,y:r.top+r.height/2},{x:r.left-size*.36,y:r.top+r.height/2}],size,el);
    const p={write:1,phase:script.t+min(.32,a),word:del&&q===1?script.after:script.word,
     progress:del&&q<1?mix(1,script.start,q):mix(script.start,1,q),erase:del&&q<1};
-   return {name:del?'apagar':'escrever',x,y,size,p}
+   return {name:del?'apagar':'escrever',x:lugar.x,y:lugar.y,size,p}
   }
   script=null;
   // Prefere a borda inferior. Em formulários densos deixa o corpo atrás da caixa.
-  const under=r.bottom+size*.9;
-  let free=under<v.bottom;
-  if(free)for(const e of document.querySelectorAll('input,textarea,button,select,a,[data-fox-reserva]')){
-   if(e===el||e===btn)continue;
-   let z=e.getBoundingClientRect();
-   if(z.width&&z.left<x+size*.34&&z.right>x-size*.34&&z.top<under&&z.bottom>r.bottom+3){free=false;break}
-  }
-  if(free)return {name:'pendurar',size,x,y:r.bottom+.42*size,p:{hang:1}};
-  return {name:'pendurar',size,x,y:r.top-.12*size,p:{ledge:1,look:1}}
+  // Site-Foxcat: pendurado embaixo, na borda de cima ou ao lado da caixa, onde cobrir menos controles.
+  const lado=r.left-v.left>v.right-r.right?{x:r.left-size*.36,y:r.top+r.height/2,p:{look:1,gaze:1}}:{x:r.right+size*.36,y:r.top+r.height/2,p:{look:1,gaze:-1}};
+  const lugar=melhor(v,[{x,y:r.bottom+.42*size,p:{hang:1}},{x,y:r.top-.12*size,p:{ledge:1,look:1}},lado],size,el);
+  return {name:'pendurar',size,x:lugar.x,y:lugar.y,p:lugar.p}
  }
  function detect(v,pt,t){
   const overlap=(r)=>pt.x+v.size*.31>r.left&&pt.x-v.size*.31<r.right&&pt.y+v.size*.4>r.top&&pt.y-v.size*.4<r.bottom;
@@ -248,6 +284,7 @@ function montar(settings={}){
      p.phase=phase;name=p.walk<0?'andar-esquerda':'andar-direita'
     }
    }
+   pt=desviar(v,pt); // Site-Foxcat
    let stuck=detect(v,pt,t);
    if(t<coins&&t>=coinStart){
     return {x:stuck?.x??pt.x,y:stuck?.y??pt.y,name:'notas',size:stuck?v.size*.85:v.size*1.17,

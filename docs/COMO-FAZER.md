@@ -75,12 +75,15 @@ O assistente usa o Gemini por uma função do Vercel (`api/assistente.js`). A ch
 
 Se aparecer "Não consegui responder agora", veja Vercel → projeto → **Logs**. O erro do Gemini aparece lá.
 
-Cuidado com gastos: qualquer pessoa no site pode fazer perguntas. Use a camada gratuita do Gemini ou ponha um limite de gasto no Google Cloud.
+Cuidado com gastos: qualquer pessoa no site pode fazer perguntas. A função já recusa chamadas sem `Origin` (scripts fora do navegador) e limita cada IP a 20 perguntas a cada 10 minutos (`LIMITE_PEDIDOS` e `JANELA_MS`). Esse limite fica na memória de cada instância do Vercel, então não segura um ataque grande: use a camada gratuita do Gemini ou ponha um **teto de gasto** no Google Cloud (Billing → Budgets & alerts) e um limite de cota na API.
+
+Quem passa do limite vê "Não consegui responder agora". Se o Gemini estiver sobrecarregado (erro 503), a função tenta mais uma vez antes de desistir.
 
 ## Mexer no Fox do assistente
 
 - **Tamanho e tempos:** em `FoxFlua.montar({...})`, no primeiro `<script>` do fim do `index.html`. `tamanho` é 152 px (no celular o motor usa 116 px), `bravoApos` são os segundos coberto pelo chat até ficar bravo e `intervalo` os segundos entre os passeios.
 - **Lugar inicial:** quem já arrastou o Fox vê a posição salva. Para testar o padrão, apague `flua-fox-posicao` (e `flua-gato-posicao`, se existir) no `localStorage` (F12 → Application).
+- **Áreas que ele não cobre:** marque com `data-fox-evitar` (hoje: o resumo do pedido, com o total e o botão do WhatsApp). Parado ou jogando notas, o Fox sai de cima delas, e a pílula "fala comigo" some enquanto estaria em cima delas.
 - **Campos em que ele escreve:** marque o campo com `data-fox-escrita`. Para campos com nome ou link, use `data-fox-escrita="tracos"` (só rabiscos). Para esconder uma área dele, use `data-fox-privado`.
 - **Ver os movimentos:** abra o site, aperte F12 e, no Console, rode `mascote.andar()`, `mascote.comprar()` ou `mascote.falar(1500)`. Troque de guia para ver o portal; clique num campo do pedido para ver o lápis.
 - **Animações e desenho:** ficam em `fox/fox-arte.js` e `fox/fox.js`, que vieram prontos do dono. Não redesenhe; se precisar mudar, peça a versão nova a ele.
