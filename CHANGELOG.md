@@ -18,6 +18,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - **Assistente mais protegido contra abuso.** A função recusa chamadas sem `Origin` (scripts fora do navegador) e limita cada IP a 20 perguntas a cada 10 minutos (o limite vale por instância do Vercel). Testado localmente com a função simulada.
 - **Assistente com menos erros.** Se o Gemini estiver sobrecarregado (503), a função tenta mais uma vez. Se o Gemini bloquear a resposta, o visitante recebe uma recusa educada no idioma dele, em vez de erro. O "erro 502" visto na auditoria foi um 503 do Gemini (log do Vercel).
 - Pendente: um teto de gasto no Google Cloud, feito pelo dono (veja `docs/COMO-FAZER.md`).
+- A pasta `auditoria/` (relatórios e capturas da auditoria) saiu do repositório e do site e ficou no `.gitignore`. Ela tinha subido por engano no commit anterior e continua no histórico do Git.
 
 ### Adicionado (inglês e espanhol)
 - Seletor **PT / EN / ES** no topo. O site inteiro troca de idioma: guias, capa, vídeos, estéticas, preços, formulário de pedido, chat e os textos de acessibilidade.

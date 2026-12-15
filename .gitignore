@@ -7,3 +7,6 @@ midia-web/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Relatórios de auditoria: ficam só no computador
+auditoria/
