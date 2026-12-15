@@ -18,8 +18,8 @@ O portfólio do **Flua Fox (Ethan M.)**, editor de MMV/AMV, ilustrador e designe
 | Caminho | O que é |
 |---|---|
 | `index.html` | O site inteiro, com HTML, CSS e um `<script>` no fim (guias, pedido e assistente) |
-| `assistente/gato.js` | O gato animado do assistente (motor de animação em canvas, feito pelo dono) |
-| `midia/assistente/repouso.png` | Pose parada do gato, usada só se o canvas falhar |
+| `fox/fox-arte.js`, `fox/fox.js` | O Fox animado do assistente (desenho e motor de animação em canvas, feitos pelo dono) |
+| `midia/assistente/repouso.png` | Pose parada do Fox, usada só se o canvas falhar |
 | `api/assistente.js` | Função do Vercel que leva as perguntas do assistente ao Gemini. A chave fica só no Vercel. |
 | `midia/mmv/`, `midia/amv/` | Vídeos em MP4 H.264, já prontos para web |
 | `midia/capas/` | Uma capa `.jpg` por vídeo, com o mesmo nome do vídeo |
@@ -69,17 +69,22 @@ O portfólio do **Flua Fox (Ethan M.)**, editor de MMV/AMV, ilustrador e designe
   - Tudo é desligado com `prefers-reduced-motion`.
 - **Visual simples.** Poucas seções, sem modal e sem filtros. A única janela flutuante é a do assistente.
 - **Assistente de IA** (`#assist`, no canto de baixo à direita, pedido pelo dono em 2026-12-14):
-  - o personagem é o **gato animado do dono** (`assistente/gato.js`, desenhado em canvas). **Não redesenhe o gato nem troque por imagem, emoji ou CSS.** O pacote original ("Gato Assistente", com galeria, APNGs e quadros) ficou fora do repositório;
-  - `gato.js` é o motor original com dois acréscimos marcados no topo de `Gato.montar` (`aoSoltar`, `mover`, `posicao`). Ele cuida de tudo: repouso, fala, arraste nas 4 direções, tontura (4 inversões em 1,3 s), irritação (clique curto) e placa "para aí, filha da mãe" (5 cliques em 2 s), nessa ordem de prioridade;
-  - o gato anda pela tela inteira (`#gato-area`, fixa, `z-index` 79: fica atrás das guias e da janela do chat). Pode ser arrastado; a posição fica no `localStorage` (`flua-gato-posicao`). Começa no canto de baixo à direita, acima do botão "fala comigo" (no celular, ao lado dele);
-  - clicar no gato o irrita; quem abre o chat é a pílula **"dúvidas? fala comigo"**. Com o chat aberto, se o gato estiver atrás da janela ele sobe para cima dela, e volta ao fechar;
-  - ligação com o chat (no `<script>` do fim): digitar no campo faz o gato falar; enquanto a IA responde, `falar(750)` é renovado a cada 0,4 s; a resposta aparece aos poucos com `falar(750)` a cada trecho;
+  - o personagem é o **Fox animado do dono** (`fox/fox-arte.js` desenha, `fox/fox.js` anima, em canvas). **Não redesenhe o Fox nem troque por imagem, emoji ou CSS.** Os pacotes originais ("Gato Assistente" e "Fox - Novos movimentos", com galeria, APNGs e quadros) ficaram fora do repositório;
+  - `fox.js` é o motor original com acréscimos marcados no topo (opções `posicao` e `aoSoltar`, para guardar a posição). Ele cria o próprio canvas e a área de arrastar, fixos no `body` e por cima de tudo, e desliga os cliques quando está sobre botões, campos e vídeos. Só pode existir **um** Fox: `FoxFlua.montar` é chamado uma vez, no primeiro `<script>` do fim;
+  - movimentos: repouso, fala, arraste nas 4 direções, tontura (4 inversões em 1,3 s), irritação (clique curto), placa "para aí, filha da mãe" (5 cliques em 2 s), andar sozinho de vez em quando, abrir o portal e tocar na aba, jogar notas, pendurar, escalar, perder a paciência, escrever e apagar;
+  - **troca de guia:** um clique simples num link interno (`href="#videos"` etc.: as guias, "Ver vídeos", "Fazer pedido") passa por `mascote.trocar(aba, confirmar, {pedido})`. O Fox abre o portal, reaparece junto à aba e a toca; o `#` do endereço só muda nesse toque (cerca de 0,5 s depois). Ctrl/Cmd+clique, Drive, WhatsApp e links externos seguem normais. Voltar e Avançar do navegador cancelam uma troca pendente;
+  - ao entrar em **Pedido** (`#contato`), o Fox joga notas de dinheiro. É só efeito visual e não mexe em valores;
+  - **campos do pedido** com `data-fox-escrita`: o Fox se pendura na caixa e escreve num bloquinho as últimas 4 letras. Os campos que podem ter nome ou link (Seu nome, Música, Personagem) usam `data-fox-escrita="tracos"`, e o bloquinho só mostra rabiscos. Para esconder uma área do Fox, marque `data-fox-privado`. Nada do que é digitado é guardado;
+  - **chat:** a janela tem `data-fox-painel` (se ela cobrir o Fox, ele escala a borda e, depois de 6,5 s, fica bravo) e o campo tem `data-fox-chat` (digitar o faz falar). Enquanto a IA responde, `falar(750)` é renovado a cada 0,4 s; a resposta aparece aos poucos com `falar(750)` a cada trecho;
+  - pode ser arrastado; a posição fica no `localStorage` (`flua-fox-posicao`; a antiga `flua-gato-posicao` também é lida). Sem posição salva, começa no canto de baixo à direita; no celular, ao lado da pílula "fala comigo";
+  - clicar no Fox o irrita; quem abre o chat é a pílula **"dúvidas? fala comigo"**;
+  - com "reduzir movimento", ele não anda, não joga notas, não se pendura nos campos, e a guia troca na hora;
   - se o canvas não funcionar, aparece a pose parada `midia/assistente/repouso.png`;
-  - no console do navegador, `mascote.mostrar('placa')` (ou repouso, fala, esquerda, direita, cima, baixo, tonto, irritado) mostra cada animação por 3 s;
+  - no console do navegador: `mascote.andar()`, `mascote.comprar()`, `mascote.falar(1500)`, `mascote.voltar()` e `mascote.estado`;
   - as perguntas vão para `api/assistente.js` no Vercel, que chama o Gemini. No GitHub Pages o site chama o endereço do Vercel;
   - o assistente só sabe o que está em `INSTRUCOES`, dentro de `api/assistente.js` (serviços, preços, como pedir). Ele não inventa dados e manda para o WhatsApp o que não souber;
   - sem JavaScript, o assistente some.
-- **JavaScript** só nas guias, no formulário de pedido e no assistente, tudo no `<script>` do fim do `index.html`.
+- **JavaScript** só nas guias, no formulário de pedido e no assistente, tudo no `<script>` do fim do `index.html`, mais o Fox em `fox/`.
 - **Formulário de pedido** (seção `id="contato"`):
   - funciona **por setor**: primeiro o cliente escolhe Edição, Ilustração ou Design (`name="setor"`), e só então aparecem as opções e os campos de detalhe daquele setor. Os elementos com `data-setor="..."` só aparecem no setor correspondente;
   - o cliente preenche a quantidade de cada serviço (segundos para MMV e AMV, minutos para vídeo comum, unidades para o resto);

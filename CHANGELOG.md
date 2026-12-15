@@ -10,7 +10,16 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Confirmar se o WhatsApp é `47 9624-0480` (8 dígitos) ou `47 9 9624-0480`. O link atual usa `554796240480`.
 - Conferir o novo layout num navegador, no computador e no celular. Ele não foi aberto ao ser feito, porque o PC de quem fez não podia usar a placa de vídeo.
 - **Assistente:** colar a chave `GEMINI_API_KEY` no Vercel e fazer um deploy novo (veja `docs/COMO-FAZER.md`). Sem ela, o assistente responde "Não consegui responder agora".
-- **Gato:** conferir no celular de verdade (toque, arraste e placa). Foi testado no navegador do app, com o painel escondido em parte do tempo (animação a poucos quadros por segundo). O modo "reduzir movimento" não foi testado.
+- **Fox:** conferir no celular de verdade (toque, arraste, placa, lápis nos campos). Foi testado no navegador do app, em 1280 × 800 e 390 × 844. O modo "reduzir movimento" foi conferido só no código.
+
+### Mudado (Fox com movimentos novos)
+- O gato do assistente virou o **Fox** do pacote "Fox - Novos movimentos": `fox/fox-arte.js` e `fox/fox.js` substituem `assistente/gato.js`. O desenho é o mesmo, com 10 movimentos a mais.
+- Ao trocar de guia (pelas abas, "Ver vídeos" ou "Fazer pedido"), o Fox abre um portal, reaparece junto à aba e a toca com a pata; a guia troca nesse toque. Voltar e Avançar do navegador continuam funcionando.
+- Ao entrar em Pedido, ele joga notas de dinheiro.
+- Nos campos de detalhe do pedido, ele se pendura na caixa e escreve num bloquinho as últimas letras digitadas, com borracha ao apagar. Em Seu nome, Música e Personagem, o bloquinho só mostra rabiscos.
+- Com o chat aberto por cima dele, ele escala a borda da janela e, depois de 6,5 s, perde a paciência.
+- De vez em quando ele sai para um passeio curto e volta.
+- A posição arrastada continua salva (agora em `flua-fox-posicao`; a do gato é aproveitada). No celular, sem posição salva, ele começa ao lado da pílula "fala comigo", sem cobrir os botões da capa.
 
 ### Adicionado (gato animado do assistente)
 - O gato do dono (`assistente/gato.js`, animação em canvas) substitui o chibi provisório. Ele respira, pisca, mexe as orelhas e segue o cursor com os olhos.

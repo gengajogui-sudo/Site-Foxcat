@@ -225,12 +225,10 @@
   .assist-botao:focus-visible{outline:2px solid var(--purple-soft);outline-offset:3px}
   .assist-botao i{width:.55rem;height:.55rem;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(143,180,154,.3)}
   .assist.aberto .assist-botao i{background:var(--purple)}
-  /* o gato (assistente/gato.js) anda pela tela inteira; só ele recebe cliques, o resto da área deixa passar */
-  .gato-area{position:fixed;inset:0;z-index:79;pointer-events:none;overflow:hidden}
-  .gato-area > button{pointer-events:auto;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
-  .gato-area > button:focus-visible{outline:2px solid var(--purple-soft);outline-offset:-6px;border-radius:50%}
-  .gato-area .gato-fixo{position:absolute;right:.5rem;bottom:3.6rem;width:130px;pointer-events:none}
-  .gato-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* o Fox (fox/fox.js) cria o próprio canvas e a área de arrastar, fixos no body */
+  canvas[data-fox-ator]{filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
+  .fox-fixo{position:fixed;right:.5rem;bottom:3.6rem;width:130px;z-index:79;pointer-events:none}
+  .fox-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .assist-janela{width:min(360px,calc(100vw - 2rem));max-height:min(520px,calc(100svh - 62px - 9rem));display:flex;flex-direction:column;
                  background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,.5);overflow:hidden;
                  animation:surgir .4s cubic-bezier(.2,.7,.2,1) both}
@@ -252,8 +250,8 @@
   .assist-form button:disabled{opacity:.5;cursor:default}
   .assist-rodape{padding:0 .9rem .7rem;color:var(--muted);font-size:.74rem}
   .assist-rodape a{color:var(--text)}
-  html:not(.com-js) .assist,html:not(.com-js) .gato-area{display:none}
-  @media (max-width:560px){.assist{right:.6rem;bottom:.6rem}.gato-area .gato-fixo{width:96px}}
+  html:not(.com-js) .assist{display:none}
+  @media (max-width:560px){.assist{right:.6rem;bottom:.6rem}.fox-fixo{width:96px}}
 
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -406,15 +404,15 @@
 
         <div class="passo"><span class="num-passo">3</span> Detalhes</div>
         <div class="extras">
-          <label>Seu nome<input type="text" id="p-nome" placeholder="opcional"></label>
-          <label data-setor="edicao">Música<input type="text" data-rotulo="Música" placeholder="nome ou link"></label>
-          <label data-setor="edicao">Anime ou mangá<input type="text" data-rotulo="Anime/mangá" placeholder="ex.: Blue Lock"></label>
-          <label data-setor="ilustracao">Personagem<input type="text" data-rotulo="Personagem" placeholder="quem é, ou link de referência"></label>
-          <label data-setor="ilustracao">Estilo ou pose<input type="text" data-rotulo="Estilo/pose" placeholder="ex.: chibi, de corpo inteiro"></label>
-          <label data-setor="design">Tema ou título<input type="text" data-rotulo="Tema/título" placeholder="o texto ou assunto da arte"></label>
-          <label data-setor="design">Onde vai usar<input type="text" data-rotulo="Uso" placeholder="ex.: YouTube, evento, Instagram"></label>
-          <label>Prazo<input type="text" id="p-prazo" placeholder="ex.: até dia 20"></label>
-          <label class="full">Mais alguma coisa?<textarea id="p-obs" rows="2" placeholder="ideia, referência, cores..."></textarea></label>
+          <label>Seu nome<input type="text" id="p-nome" placeholder="opcional" data-fox-escrita="tracos"></label>
+          <label data-setor="edicao">Música<input type="text" data-rotulo="Música" placeholder="nome ou link" data-fox-escrita="tracos"></label>
+          <label data-setor="edicao">Anime ou mangá<input type="text" data-rotulo="Anime/mangá" placeholder="ex.: Blue Lock" data-fox-escrita></label>
+          <label data-setor="ilustracao">Personagem<input type="text" data-rotulo="Personagem" placeholder="quem é, ou link de referência" data-fox-escrita="tracos"></label>
+          <label data-setor="ilustracao">Estilo ou pose<input type="text" data-rotulo="Estilo/pose" placeholder="ex.: chibi, de corpo inteiro" data-fox-escrita></label>
+          <label data-setor="design">Tema ou título<input type="text" data-rotulo="Tema/título" placeholder="o texto ou assunto da arte" data-fox-escrita></label>
+          <label data-setor="design">Onde vai usar<input type="text" data-rotulo="Uso" placeholder="ex.: YouTube, evento, Instagram" data-fox-escrita></label>
+          <label>Prazo<input type="text" id="p-prazo" placeholder="ex.: até dia 20" data-fox-escrita></label>
+          <label class="full">Mais alguma coisa?<textarea id="p-obs" rows="2" placeholder="ideia, referência, cores..." data-fox-escrita></textarea></label>
           <label class="check"><input type="checkbox" id="p-primeira"> É a minha primeira comissão com você (20% off)</label>
         </div>
       </div>
@@ -439,11 +437,11 @@
   <div class="wrap">Flua Fox · Ethan M.</div>
 </footer>
 
-<!-- Assistente: o gato animado (assistente/gato.js, desenhado em canvas) fica em #gato-area, por cima da página.
+<!-- Assistente: o Fox animado (fox/fox-arte.js + fox/fox.js, desenhado em canvas) é montado pelo script do fim.
      A janela do chat e o botão "fala comigo" ficam em #assist. Veja AGENTS.md → "Assistente de IA". -->
-<div class="gato-area" id="gato-area" data-tamanho="150"><span class="gato-oculto" id="gato-estado" aria-live="polite"></span></div>
+<span class="fox-oculto" id="fox-estado" aria-live="polite"></span>
 <div class="assist" id="assist">
-  <div class="assist-janela" id="assist-janela" role="dialog" aria-label="Assistente do Flua Fox" hidden>
+  <div class="assist-janela" id="assist-janela" role="dialog" aria-label="Assistente do Flua Fox" data-fox-painel hidden>
     <div class="assist-topo">
       <div><b>Assistente do Fox</b><small>tira dúvidas sobre serviços e preços</small></div>
       <button class="assist-fechar" type="button" id="assist-fechar" aria-label="Fechar assistente">×</button>
@@ -452,7 +450,7 @@
       <div class="assist-msg dele">Oi! Eu ajudo com dúvidas sobre os serviços, os preços e como fazer um pedido. Pergunta aí.</div>
     </div>
     <form class="assist-form" id="assist-form" autocomplete="off">
-      <input type="text" id="assist-texto" maxlength="600" placeholder="ex.: quanto fica um MMV de 30 s?" aria-label="Sua pergunta">
+      <input type="text" id="assist-texto" maxlength="600" placeholder="ex.: quanto fica um MMV de 30 s?" aria-label="Sua pergunta" data-fox-chat>
       <button type="submit" id="assist-enviar">Enviar</button>
     </form>
     <p class="assist-rodape">Respostas geradas por IA (Gemini), podem errar. O valor final é combinado no <a href="https://wa.me/554796240480" target="_blank" rel="noopener">WhatsApp</a>.</p>
@@ -462,7 +460,52 @@
   </button>
 </div>
 
-<script src="assistente/gato.js"></script>
+<script src="fox/fox-arte.js"></script>
+<script src="fox/fox.js"></script>
+<script>
+// Fox: montado uma vez só, antes das guias (que usam mascote.trocar). Toda a animação é do fox/fox.js.
+var mascote = null;
+(function () {
+  var GUARDA = 'flua-fox-posicao';
+  var estado = document.getElementById('fox-estado');
+  function semFox() {
+    var img = new Image();
+    img.className = 'fox-fixo'; img.alt = ''; img.src = 'midia/assistente/repouso.png';
+    document.body.appendChild(img);
+  }
+  if (!window.FoxFlua || !window.FoxArte || !window.Path2D) return semFox();
+  // Navegadores antigos não têm roundRect (usado na placa e no bloquinho); sem isso a animação pararia.
+  if (!Path2D.prototype.roundRect) Path2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
+  var salvo = null;
+  // usa também a posição que o gato antigo (gato.js) já tinha salvo: os dois guardam o centro, de 0 a 1
+  try { salvo = JSON.parse(localStorage.getItem(GUARDA) || localStorage.getItem('flua-gato-posicao')); } catch (e) {}
+  // No celular, sem posição salva, começa ao lado da pílula "fala comigo" para não cobrir os botões da capa
+  // (este lugar não é salvo; só o que o visitante escolher arrastando).
+  var pilula = document.getElementById('assist-botao');
+  if (!salvo && pilula && matchMedia('(max-width: 560px)').matches) {
+    var r = pilula.getBoundingClientRect(), w = innerWidth, h = innerHeight, d = 116;
+    if (r.left > d) salvo = { x: (r.left - d / 2 + 4) / w, y: (h - d / 2 - 2) / h };
+  }
+  try {
+    mascote = FoxFlua.montar({
+      tamanho: 152,
+      bravoApos: 6.5,
+      intervalo: 16,
+      paineis: '[data-fox-painel]',
+      campos: '[data-fox-escrita]',
+      chat: '[data-fox-chat]',
+      posicao: salvo,
+      aoSoltar: function (pos) {
+        try { pos ? localStorage.setItem(GUARDA, JSON.stringify(pos)) : localStorage.removeItem(GUARDA); } catch (e) {}
+      },
+      aoMudar: function (nome) {
+        estado.textContent = nome === 'placa' ? 'O Fox levantou uma placa: “para aí, filha da mãe”.' : nome === 'tonto' ? 'O Fox ficou tonto.' : '';
+      }
+    });
+  } catch (e) { mascote = null; return semFox(); }
+  addEventListener('pagehide', function (e) { if (!e.persisted && mascote) { mascote.destruir(); mascote = null; } });
+})();
+</script>
 <script>
 // Guias: cada aba do topo mostra uma seção (painel). O endereço muda (#videos, #contato...),
 // então links internos, o botão "voltar" e links compartilhados abrem a guia certa.
@@ -502,7 +545,39 @@
     }
   }
 
-  window.addEventListener('hashchange', function () { mostrar(location.hash.slice(1)); });
+  // Fox: numa troca de guia ele abre o portal, reaparece junto à aba e a toca com a pata. A troca de verdade
+  // (mudar o # do endereço, que chama mostrar) só acontece no toque, pelo callback "confirmar".
+  var pendente = null, viaFox = null;
+  function abaAtual() { var id = location.hash.slice(1); return ids.indexOf(id) < 0 ? 'inicio' : id; }
+  function solicitarAba(id) {
+    var confirmar = function () { pendente = null; viaFox = id; location.hash = id; };
+    pendente = id;
+    if (!mascote) return confirmar();
+    mascote.trocar(abas.filter(function (a) { return a.dataset.aba === id; })[0], confirmar, { pedido: id === 'contato' });
+  }
+  document.addEventListener('click', function (e) {
+    // só cliques simples em links internos das guias; Ctrl/Cmd, nova guia, Drive e WhatsApp seguem normais
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    var id = a ? a.getAttribute('href').slice(1) : '';
+    if (ids.indexOf(id) < 0) return;
+    if (id === abaAtual()) { pendente = null; if (mascote) mascote.cancelarTroca(); return; }
+    e.preventDefault();
+    solicitarAba(id);
+  });
+  // Voltar/Avançar do navegador no meio de uma troca: cancela a troca pendente
+  window.addEventListener('popstate', function () {
+    if (pendente && mascote) mascote.cancelarTroca();
+    pendente = null;
+  });
+
+  window.addEventListener('hashchange', function () {
+    var id = abaAtual();
+    mostrar(id);
+    // notas de dinheiro ao entrar em Pedido por fora da troca animada (Voltar/Avançar, link colado)
+    if (id === 'contato' && viaFox !== 'contato' && mascote) mascote.comprar();
+    viaFox = null;
+  });
   window.addEventListener('resize', function () {
     moverMarcador(abas.filter(function (a) { return a.getAttribute('aria-selected') === 'true'; })[0]);
   });
@@ -511,6 +586,7 @@
   }, { passive: true });
 
   mostrar(location.hash.slice(1), false);
+  if (abaAtual() === 'contato' && mascote) mascote.comprar(); // site aberto direto em #contato
   // as fontes mudam a largura das abas; reposiciona o marcador quando carregarem
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
     moverMarcador(abas.filter(function (a) { return a.getAttribute('aria-selected') === 'true'; })[0]);
@@ -609,90 +685,25 @@
   var ocupado = false;
   var reduzir = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // ---------- o gato ----------
-  // Montado uma vez só (o canvas nunca é recriado). Toda a animação, o arraste, a tontura, a irritação
-  // e a placa são do assistente/gato.js; aqui ele só é ligado ao chat e à posição salva.
-  var area = document.getElementById('gato-area');
-  var estado = document.getElementById('gato-estado');
-  var pequeno = matchMedia('(max-width: 560px)');
-  var GUARDA = 'flua-gato-posicao';
-  var gato = null, antesDeSubir = null, falando = null, digitando = null;
-
-  function tamanho() {
-    area.dataset.tamanho = pequeno.matches ? '104' : '150';
-    return Math.min(area.clientWidth, area.clientHeight, Number(area.dataset.tamanho));
-  }
-  function falar(ms) { if (gato) gato.falar(ms); }
+  // ---------- ligação com o Fox ----------
+  // A digitação no campo (data-fox-chat) o Fox percebe sozinho. Aqui: fala enquanto a IA responde.
+  // Se a janela (data-fox-painel) cobrir o Fox, ele mesmo escala a borda e, depois de 6,5 s, fica bravo.
+  var falando = null, digitando = null;
+  function falar(ms) { if (mascote) mascote.falar(ms); }
   function pararDeFalar() { clearInterval(falando); falando = null; }
-
-  function cantoPadrao() {
-    // canto de baixo à direita: logo acima do botão "fala comigo"; no celular, ao lado dele,
-    // para não ficar em cima dos botões da capa
-    var w = area.clientWidth, h = area.clientHeight, d = tamanho();
-    var pilula = botao.getBoundingClientRect();
-    if (pequeno.matches) gato.mover((pilula.left - d / 2 + 4) / w, (h - d / 2 - 2) / h);
-    else gato.mover((w - d / 2 - 6) / w, (Math.min(h - 8, pilula.top + 6) - d / 2) / h);
-  }
-
-  function montarGato() {
-    if (!window.Gato || !Gato.montar || !window.Path2D) return semGato();
-    // Navegadores antigos não têm roundRect (usado na placa); sem isso a animação pararia.
-    if (!Path2D.prototype.roundRect) Path2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
-    tamanho();
-    try {
-      gato = Gato.montar(area, texto, function (modo) {
-        area.dataset.modo = modo;
-        estado.textContent = modo === 'placa' ? 'O gato levantou uma placa: “para aí, filha da mãe”.' : modo === 'tonto' ? 'O gato ficou tonto.' : '';
-      }, function (x, y) {
-        antesDeSubir = null;
-        try { localStorage.setItem(GUARDA, JSON.stringify({ x: x, y: y })); } catch (e) {}
-      });
-    } catch (e) { return semGato(); }
-    window.mascote = gato; // para testes no console: mascote.mostrar('placa'), mascote.falar(1500)...
-    var salvo = null;
-    try { salvo = JSON.parse(localStorage.getItem(GUARDA)); } catch (e) {}
-    if (salvo && salvo.x >= 0 && salvo.x <= 1 && salvo.y >= 0 && salvo.y <= 1) gato.mover(salvo.x, salvo.y);
-    else cantoPadrao();
-    pequeno.addEventListener('change', function () { var p = gato.posicao(); tamanho(); gato.mover(p.x, p.y); });
-  }
-
-  // Se o canvas não funcionar, mostra a pose parada do gato no canto (o chat continua funcionando).
-  function semGato() {
-    var img = new Image();
-    img.className = 'gato-fixo'; img.alt = ''; img.src = 'midia/assistente/repouso.png';
-    area.appendChild(img);
-  }
-
-  // Com o chat aberto, o gato sobe para cima da janela se estiver atrás dela, e volta ao fechar.
-  function subirNaJanela() {
-    if (!gato) return;
-    var r = janela.getBoundingClientRect(), w = area.clientWidth, h = area.clientHeight, d = tamanho(), p = gato.posicao();
-    var cx = p.x * w, cy = p.y * h;
-    var atras = cx + d / 2 > r.left && cx - d / 2 < r.right && cy + d / 2 > r.top && cy - d / 2 < r.bottom;
-    if (!atras) return;
-    antesDeSubir = p;
-    gato.mover((r.right - d / 2) / w, (r.top - d * 0.36) / h);
-  }
-  function descerDaJanela() {
-    if (gato && antesDeSubir) gato.mover(antesDeSubir.x, antesDeSubir.y);
-    antesDeSubir = null;
-  }
-
-  montarGato();
   addEventListener('pagehide', function (e) {
     if (e.persisted) return;
     pararDeFalar(); clearTimeout(digitando);
-    if (gato) gato.destruir();
   });
 
   function abrir(sim) {
     janela.hidden = !sim;
     caixa.classList.toggle('aberto', sim);
     botao.setAttribute('aria-expanded', sim ? 'true' : 'false');
-    if (sim) { subirNaJanela(); texto.focus(); } else { descerDaJanela(); botao.focus(); }
+    if (sim) texto.focus(); else botao.focus();
   }
 
-  // Mostra a resposta aos poucos, e o gato fala enquanto o texto aparece.
+  // Mostra a resposta aos poucos, e o Fox fala (falar(750) a cada trecho) enquanto o texto aparece.
   function escrever(el, resposta, fim) {
     if (reduzir.matches) { el.textContent = resposta; falar(1200); return fim(); }
     var passo = Math.max(2, Math.ceil(resposta.length / 140)), n = 0;

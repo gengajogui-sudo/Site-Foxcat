@@ -64,12 +64,13 @@ Se aparecer "Não consegui responder agora", veja Vercel → projeto → **Logs*
 
 Cuidado com gastos: qualquer pessoa no site pode fazer perguntas. Use a camada gratuita do Gemini ou ponha um limite de gasto no Google Cloud.
 
-## Mexer no gato do assistente
+## Mexer no Fox do assistente
 
-- **Tamanho:** em `tamanho()`, no `<script>` do fim do `index.html` (150 px no computador, 104 px no celular).
-- **Lugar inicial:** em `cantoPadrao()`. Quem já arrastou o gato vê a posição salva; para testar o padrão, apague `flua-gato-posicao` no `localStorage` (F12 → Application).
-- **Ver cada animação:** abra o site, aperte F12 e, no Console, rode `mascote.mostrar('tonto')` (ou repouso, fala, esquerda, direita, cima, baixo, irritado, placa).
-- **Animações e desenho:** ficam em `assistente/gato.js`, que veio pronto do dono. Não redesenhe; se precisar mudar, peça a versão nova a ele.
+- **Tamanho e tempos:** em `FoxFlua.montar({...})`, no primeiro `<script>` do fim do `index.html`. `tamanho` é 152 px (no celular o motor usa 116 px), `bravoApos` são os segundos coberto pelo chat até ficar bravo e `intervalo` os segundos entre os passeios.
+- **Lugar inicial:** quem já arrastou o Fox vê a posição salva. Para testar o padrão, apague `flua-fox-posicao` (e `flua-gato-posicao`, se existir) no `localStorage` (F12 → Application).
+- **Campos em que ele escreve:** marque o campo com `data-fox-escrita`. Para campos com nome ou link, use `data-fox-escrita="tracos"` (só rabiscos). Para esconder uma área dele, use `data-fox-privado`.
+- **Ver os movimentos:** abra o site, aperte F12 e, no Console, rode `mascote.andar()`, `mascote.comprar()` ou `mascote.falar(1500)`. Troque de guia para ver o portal; clique num campo do pedido para ver o lápis.
+- **Animações e desenho:** ficam em `fox/fox-arte.js` e `fox/fox.js`, que vieram prontos do dono. Não redesenhe; se precisar mudar, peça a versão nova a ele.
 
 ## Mudar cores
 
