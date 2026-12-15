@@ -219,13 +219,18 @@
 
   /* ---------- assistente (canto da tela) ---------- */
   .assist{position:fixed;right:1rem;bottom:1rem;z-index:85;display:flex;flex-direction:column;align-items:flex-end;gap:.7rem}
-  .assist-botao{display:flex;align-items:flex-end;gap:.4rem;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
-  .assist-sprite{width:76px;height:auto;image-rendering:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5));animation:boiar 5s ease-in-out infinite;transition:scale .3s cubic-bezier(.2,.7,.2,1)}
-  .assist-sprite.pixel{image-rendering:pixelated}
-  .assist-botao:hover .assist-sprite{scale:1.07}
-  .assist-dica{background:var(--text);color:#141218;font-size:.82rem;font-weight:600;padding:.35rem .7rem;border-radius:12px 12px 3px 12px;margin-bottom:2.6rem;white-space:nowrap}
-  .assist.aberto .assist-dica{display:none}
-  .assist-botao:focus-visible{outline:2px solid var(--purple-soft);outline-offset:4px;border-radius:12px}
+  .assist-botao{display:inline-flex;align-items:center;gap:.45rem;background:var(--text);color:#141218;border:0;cursor:pointer;font:inherit;font-size:.85rem;font-weight:600;
+                padding:.5rem .95rem;border-radius:999px 999px 4px 999px;box-shadow:0 10px 22px rgba(0,0,0,.35);transition:transform .3s cubic-bezier(.2,.7,.2,1),background .25s}
+  .assist-botao:hover{transform:translateY(-2px);background:#fff}
+  .assist-botao:focus-visible{outline:2px solid var(--purple-soft);outline-offset:3px}
+  .assist-botao i{width:.55rem;height:.55rem;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(143,180,154,.3)}
+  .assist.aberto .assist-botao i{background:var(--purple)}
+  /* o gato (assistente/gato.js) anda pela tela inteira; só ele recebe cliques, o resto da área deixa passar */
+  .gato-area{position:fixed;inset:0;z-index:79;pointer-events:none;overflow:hidden}
+  .gato-area > button{pointer-events:auto;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
+  .gato-area > button:focus-visible{outline:2px solid var(--purple-soft);outline-offset:-6px;border-radius:50%}
+  .gato-area .gato-fixo{position:absolute;right:.5rem;bottom:3.6rem;width:130px;pointer-events:none}
+  .gato-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .assist-janela{width:min(360px,calc(100vw - 2rem));max-height:min(520px,calc(100svh - 62px - 9rem));display:flex;flex-direction:column;
                  background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,.5);overflow:hidden;
                  animation:surgir .4s cubic-bezier(.2,.7,.2,1) both}
@@ -247,8 +252,8 @@
   .assist-form button:disabled{opacity:.5;cursor:default}
   .assist-rodape{padding:0 .9rem .7rem;color:var(--muted);font-size:.74rem}
   .assist-rodape a{color:var(--text)}
-  html:not(.com-js) .assist{display:none}
-  @media (max-width:560px){.assist{right:.6rem;bottom:.6rem}.assist-sprite{width:62px}.assist-dica{display:none}}
+  html:not(.com-js) .assist,html:not(.com-js) .gato-area{display:none}
+  @media (max-width:560px){.assist{right:.6rem;bottom:.6rem}.gato-area .gato-fixo{width:96px}}
 
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -434,7 +439,9 @@
   <div class="wrap">Flua Fox · Ethan M.</div>
 </footer>
 
-<!-- Assistente. O sprite é provisório (fox-chibi): quando os sprites novos chegarem, salve em midia/assistente/ e troque o src do .assist-sprite. -->
+<!-- Assistente: o gato animado (assistente/gato.js, desenhado em canvas) fica em #gato-area, por cima da página.
+     A janela do chat e o botão "fala comigo" ficam em #assist. Veja AGENTS.md → "Assistente de IA". -->
+<div class="gato-area" id="gato-area" data-tamanho="150"><span class="gato-oculto" id="gato-estado" aria-live="polite"></span></div>
 <div class="assist" id="assist">
   <div class="assist-janela" id="assist-janela" role="dialog" aria-label="Assistente do Flua Fox" hidden>
     <div class="assist-topo">
@@ -451,11 +458,11 @@
     <p class="assist-rodape">Respostas geradas por IA (Gemini), podem errar. O valor final é combinado no <a href="https://wa.me/554796240480" target="_blank" rel="noopener">WhatsApp</a>.</p>
   </div>
   <button class="assist-botao" type="button" id="assist-botao" aria-expanded="false" aria-controls="assist-janela">
-    <span class="assist-dica">dúvidas? fala comigo</span>
-    <img class="assist-sprite" src="midia/personagem/fox-chibi.png" alt="Abrir o assistente do Flua Fox">
+<i aria-hidden="true"></i> dúvidas? fala comigo
   </button>
 </div>
 
+<script src="assistente/gato.js"></script>
 <script>
 // Guias: cada aba do topo mostra uma seção (painel). O endereço muda (#videos, #contato...),
 // então links internos, o botão "voltar" e links compartilhados abrem a guia certa.
@@ -600,12 +607,102 @@
   var enviar = document.getElementById('assist-enviar');
   var conversa = [];
   var ocupado = false;
+  var reduzir = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // ---------- o gato ----------
+  // Montado uma vez só (o canvas nunca é recriado). Toda a animação, o arraste, a tontura, a irritação
+  // e a placa são do assistente/gato.js; aqui ele só é ligado ao chat e à posição salva.
+  var area = document.getElementById('gato-area');
+  var estado = document.getElementById('gato-estado');
+  var pequeno = matchMedia('(max-width: 560px)');
+  var GUARDA = 'flua-gato-posicao';
+  var gato = null, antesDeSubir = null, falando = null, digitando = null;
+
+  function tamanho() {
+    area.dataset.tamanho = pequeno.matches ? '104' : '150';
+    return Math.min(area.clientWidth, area.clientHeight, Number(area.dataset.tamanho));
+  }
+  function falar(ms) { if (gato) gato.falar(ms); }
+  function pararDeFalar() { clearInterval(falando); falando = null; }
+
+  function cantoPadrao() {
+    // canto de baixo à direita: logo acima do botão "fala comigo"; no celular, ao lado dele,
+    // para não ficar em cima dos botões da capa
+    var w = area.clientWidth, h = area.clientHeight, d = tamanho();
+    var pilula = botao.getBoundingClientRect();
+    if (pequeno.matches) gato.mover((pilula.left - d / 2 + 4) / w, (h - d / 2 - 2) / h);
+    else gato.mover((w - d / 2 - 6) / w, (Math.min(h - 8, pilula.top + 6) - d / 2) / h);
+  }
+
+  function montarGato() {
+    if (!window.Gato || !Gato.montar || !window.Path2D) return semGato();
+    // Navegadores antigos não têm roundRect (usado na placa); sem isso a animação pararia.
+    if (!Path2D.prototype.roundRect) Path2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
+    tamanho();
+    try {
+      gato = Gato.montar(area, texto, function (modo) {
+        area.dataset.modo = modo;
+        estado.textContent = modo === 'placa' ? 'O gato levantou uma placa: “para aí, filha da mãe”.' : modo === 'tonto' ? 'O gato ficou tonto.' : '';
+      }, function (x, y) {
+        antesDeSubir = null;
+        try { localStorage.setItem(GUARDA, JSON.stringify({ x: x, y: y })); } catch (e) {}
+      });
+    } catch (e) { return semGato(); }
+    window.mascote = gato; // para testes no console: mascote.mostrar('placa'), mascote.falar(1500)...
+    var salvo = null;
+    try { salvo = JSON.parse(localStorage.getItem(GUARDA)); } catch (e) {}
+    if (salvo && salvo.x >= 0 && salvo.x <= 1 && salvo.y >= 0 && salvo.y <= 1) gato.mover(salvo.x, salvo.y);
+    else cantoPadrao();
+    pequeno.addEventListener('change', function () { var p = gato.posicao(); tamanho(); gato.mover(p.x, p.y); });
+  }
+
+  // Se o canvas não funcionar, mostra a pose parada do gato no canto (o chat continua funcionando).
+  function semGato() {
+    var img = new Image();
+    img.className = 'gato-fixo'; img.alt = ''; img.src = 'midia/assistente/repouso.png';
+    area.appendChild(img);
+  }
+
+  // Com o chat aberto, o gato sobe para cima da janela se estiver atrás dela, e volta ao fechar.
+  function subirNaJanela() {
+    if (!gato) return;
+    var r = janela.getBoundingClientRect(), w = area.clientWidth, h = area.clientHeight, d = tamanho(), p = gato.posicao();
+    var cx = p.x * w, cy = p.y * h;
+    var atras = cx + d / 2 > r.left && cx - d / 2 < r.right && cy + d / 2 > r.top && cy - d / 2 < r.bottom;
+    if (!atras) return;
+    antesDeSubir = p;
+    gato.mover((r.right - d / 2) / w, (r.top - d * 0.36) / h);
+  }
+  function descerDaJanela() {
+    if (gato && antesDeSubir) gato.mover(antesDeSubir.x, antesDeSubir.y);
+    antesDeSubir = null;
+  }
+
+  montarGato();
+  addEventListener('pagehide', function (e) {
+    if (e.persisted) return;
+    pararDeFalar(); clearTimeout(digitando);
+    if (gato) gato.destruir();
+  });
 
   function abrir(sim) {
     janela.hidden = !sim;
     caixa.classList.toggle('aberto', sim);
     botao.setAttribute('aria-expanded', sim ? 'true' : 'false');
-    if (sim) texto.focus(); else botao.focus();
+    if (sim) { subirNaJanela(); texto.focus(); } else { descerDaJanela(); botao.focus(); }
+  }
+
+  // Mostra a resposta aos poucos, e o gato fala enquanto o texto aparece.
+  function escrever(el, resposta, fim) {
+    if (reduzir.matches) { el.textContent = resposta; falar(1200); return fim(); }
+    var passo = Math.max(2, Math.ceil(resposta.length / 140)), n = 0;
+    (function proximo() {
+      n = Math.min(resposta.length, n + passo);
+      el.textContent = resposta.slice(0, n);
+      msgs.scrollTop = msgs.scrollHeight;
+      falar(750);
+      if (n < resposta.length) digitando = setTimeout(proximo, 24); else fim();
+    })();
   }
 
   function balao(conteudo, classe) {
@@ -629,6 +726,11 @@
     balao(pergunta, 'minha');
     conversa.push({ de: 'cliente', texto: pergunta });
     var pensando = balao('pensando…', 'dele pensando');
+    // enquanto a IA gera a resposta, a fala é renovada sem parar
+    falar(900);
+    pararDeFalar();
+    falando = setInterval(function () { falar(750); }, 400);
+    var liberar = function () { ocupado = false; enviar.disabled = false; texto.focus(); };
 
     fetch(ENDPOINT, {
       method: 'POST',
@@ -637,20 +739,22 @@
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; });
     }).then(function (x) {
+      pararDeFalar();
       pensando.remove();
       if (x.ok && x.d.resposta) {
-        balao(x.d.resposta, 'dele');
         conversa.push({ de: 'assistente', texto: x.d.resposta });
+        escrever(balao('', 'dele'), x.d.resposta, liberar);
       } else {
         conversa.pop();
         balao('Não consegui responder agora. Tenta de novo daqui a pouco ou chama no WhatsApp.', 'erro');
+        liberar();
       }
     }).catch(function () {
+      pararDeFalar();
       pensando.remove();
       conversa.pop();
       balao('Sem conexão com o assistente. Tenta de novo ou chama no WhatsApp.', 'erro');
-    }).then(function () {
-      ocupado = false; enviar.disabled = false; texto.focus();
+      liberar();
     });
   });
 })();

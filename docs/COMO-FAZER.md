@@ -64,11 +64,12 @@ Se aparecer "Não consegui responder agora", veja Vercel → projeto → **Logs*
 
 Cuidado com gastos: qualquer pessoa no site pode fazer perguntas. Use a camada gratuita do Gemini ou ponha um limite de gasto no Google Cloud.
 
-## Trocar o sprite do assistente
+## Mexer no gato do assistente
 
-1. Salve o sprite em `midia/assistente/` (nome em minúsculas, PNG com fundo transparente).
-2. No `index.html`, troque o `src` da `<img class="assist-sprite">`. Para pixel art, use `class="assist-sprite pixel"`, que mantém os pixels nítidos.
-3. Anote no `CHANGELOG.md`.
+- **Tamanho:** em `tamanho()`, no `<script>` do fim do `index.html` (150 px no computador, 104 px no celular).
+- **Lugar inicial:** em `cantoPadrao()`. Quem já arrastou o gato vê a posição salva; para testar o padrão, apague `flua-gato-posicao` no `localStorage` (F12 → Application).
+- **Ver cada animação:** abra o site, aperte F12 e, no Console, rode `mascote.mostrar('tonto')` (ou repouso, fala, esquerda, direita, cima, baixo, irritado, placa).
+- **Animações e desenho:** ficam em `assistente/gato.js`, que veio pronto do dono. Não redesenhe; se precisar mudar, peça a versão nova a ele.
 
 ## Mudar cores
 

@@ -18,6 +18,8 @@ O portfólio do **Flua Fox (Ethan M.)**, editor de MMV/AMV, ilustrador e designe
 | Caminho | O que é |
 |---|---|
 | `index.html` | O site inteiro, com HTML, CSS e um `<script>` no fim (guias, pedido e assistente) |
+| `assistente/gato.js` | O gato animado do assistente (motor de animação em canvas, feito pelo dono) |
+| `midia/assistente/repouso.png` | Pose parada do gato, usada só se o canvas falhar |
 | `api/assistente.js` | Função do Vercel que leva as perguntas do assistente ao Gemini. A chave fica só no Vercel. |
 | `midia/mmv/`, `midia/amv/` | Vídeos em MP4 H.264, já prontos para web |
 | `midia/capas/` | Uma capa `.jpg` por vídeo, com o mesmo nome do vídeo |
@@ -67,8 +69,13 @@ O portfólio do **Flua Fox (Ethan M.)**, editor de MMV/AMV, ilustrador e designe
   - Tudo é desligado com `prefers-reduced-motion`.
 - **Visual simples.** Poucas seções, sem modal e sem filtros. A única janela flutuante é a do assistente.
 - **Assistente de IA** (`#assist`, no canto de baixo à direita, pedido pelo dono em 2026-12-14):
-  - um bonequinho (sprite) que abre uma janelinha de conversa;
-  - o sprite atual é **provisório** (`fox-chibi.png`). O dono vai mandar os sprites próprios: salve em `midia/assistente/` e troque o `src` do `.assist-sprite`. Para pixel art, adicione a classe `pixel`;
+  - o personagem é o **gato animado do dono** (`assistente/gato.js`, desenhado em canvas). **Não redesenhe o gato nem troque por imagem, emoji ou CSS.** O pacote original ("Gato Assistente", com galeria, APNGs e quadros) ficou fora do repositório;
+  - `gato.js` é o motor original com dois acréscimos marcados no topo de `Gato.montar` (`aoSoltar`, `mover`, `posicao`). Ele cuida de tudo: repouso, fala, arraste nas 4 direções, tontura (4 inversões em 1,3 s), irritação (clique curto) e placa "para aí, filha da mãe" (5 cliques em 2 s), nessa ordem de prioridade;
+  - o gato anda pela tela inteira (`#gato-area`, fixa, `z-index` 79: fica atrás das guias e da janela do chat). Pode ser arrastado; a posição fica no `localStorage` (`flua-gato-posicao`). Começa no canto de baixo à direita, acima do botão "fala comigo" (no celular, ao lado dele);
+  - clicar no gato o irrita; quem abre o chat é a pílula **"dúvidas? fala comigo"**. Com o chat aberto, se o gato estiver atrás da janela ele sobe para cima dela, e volta ao fechar;
+  - ligação com o chat (no `<script>` do fim): digitar no campo faz o gato falar; enquanto a IA responde, `falar(750)` é renovado a cada 0,4 s; a resposta aparece aos poucos com `falar(750)` a cada trecho;
+  - se o canvas não funcionar, aparece a pose parada `midia/assistente/repouso.png`;
+  - no console do navegador, `mascote.mostrar('placa')` (ou repouso, fala, esquerda, direita, cima, baixo, tonto, irritado) mostra cada animação por 3 s;
   - as perguntas vão para `api/assistente.js` no Vercel, que chama o Gemini. No GitHub Pages o site chama o endereço do Vercel;
   - o assistente só sabe o que está em `INSTRUCOES`, dentro de `api/assistente.js` (serviços, preços, como pedir). Ele não inventa dados e manda para o WhatsApp o que não souber;
   - sem JavaScript, o assistente some.

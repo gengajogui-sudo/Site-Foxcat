@@ -10,14 +10,21 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Confirmar se o WhatsApp é `47 9624-0480` (8 dígitos) ou `47 9 9624-0480`. O link atual usa `554796240480`.
 - Conferir o novo layout num navegador, no computador e no celular. Ele não foi aberto ao ser feito, porque o PC de quem fez não podia usar a placa de vídeo.
 - **Assistente:** colar a chave `GEMINI_API_KEY` no Vercel e fazer um deploy novo (veja `docs/COMO-FAZER.md`). Sem ela, o assistente responde "Não consegui responder agora".
-- **Assistente:** trocar o sprite provisório (`fox-chibi.png`) pelos sprites que o dono vai mandar.
+- **Gato:** conferir no celular de verdade (toque, arraste e placa). Foi testado no navegador do app, com o painel escondido em parte do tempo (animação a poucos quadros por segundo). O modo "reduzir movimento" não foi testado.
+
+### Adicionado (gato animado do assistente)
+- O gato do dono (`assistente/gato.js`, animação em canvas) substitui o chibi provisório. Ele respira, pisca, mexe as orelhas e segue o cursor com os olhos.
+- Pode ser arrastado pela tela (a posição fica salva), fica tonto se for balançado, se irrita com cliques e levanta a placa "para aí, filha da mãe" com 5 cliques em 2 s.
+- Fala quando o cliente digita, enquanto a IA pensa e enquanto a resposta aparece (agora aos poucos, letra por letra).
+- O chat abre pela pílula "dúvidas? fala comigo". Com o chat aberto, o gato sobe para cima da janela.
+- Se o canvas falhar, aparece a pose parada `midia/assistente/repouso.png`.
 - **Assistente:** a função `api/assistente.js` e a janelinha ainda não foram testadas (sem Node no PC e sem navegador aberto). Conferir depois do deploy.
 
 ### Corrigido
 - Assistente: o modelo `gemini-2.5-flash` não aceita mais chaves novas (o Gemini respondia 404). O padrão agora é `gemini-3.5-flash-lite`, o modelo que o próprio erro do Google indica.
 
 ### Adicionado (assistente de IA)
-- Bonequinho no canto de baixo à direita que abre um assistente de conversa, com balão "dúvidas? fala comigo".
+- Assistente de conversa no canto de baixo à direita, aberto pelo botão "dúvidas? fala comigo".
 - O assistente responde sobre serviços, preços e como pedir, usando o Gemini por meio de uma função do Vercel (`api/assistente.js`). A chave fica só no Vercel, nunca no site.
 - Limites contra abuso: 12 mensagens de histórico, 600 caracteres por pergunta, respostas curtas, e só os endereços do site podem chamar a função.
 - Aviso na janela de que as respostas são geradas por IA e o valor final é combinado no WhatsApp.
