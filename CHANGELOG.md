@@ -13,6 +13,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - **Assistente:** trocar o sprite provisório (`fox-chibi.png`) pelos sprites que o dono vai mandar.
 - **Assistente:** a função `api/assistente.js` e a janelinha ainda não foram testadas (sem Node no PC e sem navegador aberto). Conferir depois do deploy.
 
+### Corrigido
+- Assistente: o modelo `gemini-2.5-flash` não aceita mais chaves novas (o Gemini respondia 404). O padrão agora é `gemini-3.5-flash-lite`, o modelo que o próprio erro do Google indica.
+
 ### Adicionado (assistente de IA)
 - Bonequinho no canto de baixo à direita que abre um assistente de conversa, com balão "dúvidas? fala comigo".
 - O assistente responde sobre serviços, preços e como pedir, usando o Gemini por meio de uma função do Vercel (`api/assistente.js`). A chave fica só no Vercel, nunca no site.

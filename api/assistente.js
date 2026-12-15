@@ -6,7 +6,7 @@
 //   GEMINI_API_KEY  obrigatória. Chave do Google AI Studio.
 //   GEMINI_MODEL    opcional. Nome do modelo; o padrão está em MODELO_PADRAO abaixo.
 
-const MODELO_PADRAO = 'gemini-2.5-flash';
+const MODELO_PADRAO = 'gemini-3.5-flash-lite';
 
 // Sites que podem chamar esta função (o próprio Vercel e o GitHub Pages).
 const ORIGENS = [
