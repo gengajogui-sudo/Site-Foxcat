@@ -18,6 +18,7 @@ O portfólio do **Flua Fox (Ethan M.)**, editor de MMV/AMV, ilustrador e designe
 | Caminho | O que é |
 |---|---|
 | `index.html` | O site inteiro, com HTML, CSS e um `<script>` no fim (guias, pedido e assistente) |
+| `idioma/textos.js` | Traduções do site em inglês e espanhol (o português é o próprio `index.html`) |
 | `fox/fox-arte.js`, `fox/fox.js` | O Fox animado do assistente (desenho e motor de animação em canvas, feitos pelo dono) |
 | `midia/assistente/repouso.png` | Pose parada do Fox, usada só se o canvas falhar |
 | `api/assistente.js` | Função do Vercel que leva as perguntas do assistente ao Gemini. A chave fica só no Vercel. |
@@ -70,7 +71,7 @@ O portfólio do **Flua Fox (Ethan M.)**, editor de MMV/AMV, ilustrador e designe
 - **Visual simples.** Poucas seções, sem modal e sem filtros. A única janela flutuante é a do assistente.
 - **Assistente de IA** (`#assist`, no canto de baixo à direita, pedido pelo dono em 2026-12-14):
   - o personagem é o **Fox animado do dono** (`fox/fox-arte.js` desenha, `fox/fox.js` anima, em canvas). **Não redesenhe o Fox nem troque por imagem, emoji ou CSS.** Os pacotes originais ("Gato Assistente" e "Fox - Novos movimentos", com galeria, APNGs e quadros) ficaram fora do repositório;
-  - `fox.js` é o motor original com acréscimos marcados no topo (opções `posicao` e `aoSoltar`, para guardar a posição). Ele cria o próprio canvas e a área de arrastar, fixos no `body` e por cima de tudo, e desliga os cliques quando está sobre botões, campos e vídeos. Só pode existir **um** Fox: `FoxFlua.montar` é chamado uma vez, no primeiro `<script>` do fim;
+  - `fox.js` é o motor original com acréscimos marcados no topo (opções `posicao` e `aoSoltar`, para guardar a posição). Ele cria o próprio canvas e a área de arrastar, fixos no `body` e por cima de tudo. A área de arrastar é desligada quando o centro do Fox está sobre um link, botão, campo ou vídeo (a borda dela ainda pode cobrir um pedaço de botão). Só pode existir **um** Fox: `FoxFlua.montar` é chamado uma vez, no primeiro `<script>` do fim;
   - movimentos: repouso, fala, arraste nas 4 direções, tontura (4 inversões em 1,3 s), irritação (clique curto), placa "para aí, filha da mãe" (5 cliques em 2 s), andar sozinho de vez em quando, abrir o portal e tocar na aba, jogar notas, pendurar, escalar, perder a paciência, escrever e apagar;
   - **troca de guia:** um clique simples num link interno (`href="#videos"` etc.: as guias, "Ver vídeos", "Fazer pedido") passa por `mascote.trocar(aba, confirmar, {pedido})`. O Fox abre o portal, reaparece junto à aba e a toca; o `#` do endereço só muda nesse toque (cerca de 0,5 s depois). Ctrl/Cmd+clique, Drive, WhatsApp e links externos seguem normais. Voltar e Avançar do navegador cancelam uma troca pendente;
   - ao entrar em **Pedido** (`#contato`), o Fox joga notas de dinheiro. É só efeito visual e não mexe em valores;
@@ -84,7 +85,13 @@ O portfólio do **Flua Fox (Ethan M.)**, editor de MMV/AMV, ilustrador e designe
   - as perguntas vão para `api/assistente.js` no Vercel, que chama o Gemini. No GitHub Pages o site chama o endereço do Vercel;
   - o assistente só sabe o que está em `INSTRUCOES`, dentro de `api/assistente.js` (serviços, preços, como pedir). Ele não inventa dados e manda para o WhatsApp o que não souber;
   - sem JavaScript, o assistente some.
-- **JavaScript** só nas guias, no formulário de pedido e no assistente, tudo no `<script>` do fim do `index.html`, mais o Fox em `fox/`.
+- **Idiomas** (pedido pelo dono em 2026-12-14): português do Brasil, inglês e espanhol, no seletor **PT / EN / ES** do topo.
+  - O `index.html` continua em português (é o que aparece sem JavaScript). As traduções ficam em `idioma/textos.js`, ligadas pelos atributos `data-t`, `data-t-ph`, `data-t-aria` e `data-t-alt`; as frases dos scripts passam por `t('frase em português')`.
+  - A escolha fica no `localStorage` (`flua-idioma`). Na primeira visita vale o idioma do navegador; `?lang=en` ou `?lang=es` no endereço também escolhe.
+  - **Preços sempre em reais (R$)**, sem conversão. A mensagem do WhatsApp sai no idioma escolhido, para o cliente entender o que envia. O assistente responde no idioma escolhido.
+  - A placa do Fox ("para aí, filha da mãe") faz parte do desenho e fica em português.
+  - Todo texto novo precisa das três versões. Veja `docs/COMO-FAZER.md` → "Mudar ou adicionar uma tradução".
+- **JavaScript** só nas guias, no formulário de pedido, no assistente e na troca de idioma, tudo no `<script>` do fim do `index.html`, mais o Fox em `fox/` e as traduções em `idioma/`.
 - **Formulário de pedido** (seção `id="contato"`):
   - funciona **por setor**: primeiro o cliente escolhe Edição, Ilustração ou Design (`name="setor"`), e só então aparecem as opções e os campos de detalhe daquele setor. Os elementos com `data-setor="..."` só aparecem no setor correspondente;
   - o cliente preenche a quantidade de cada serviço (segundos para MMV e AMV, minutos para vídeo comum, unidades para o resto);

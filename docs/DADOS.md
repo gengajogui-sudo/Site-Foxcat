@@ -40,7 +40,7 @@ O personagem do Flua Fox: pelo azul, cabelo verde, olhos verdes, camiseta ou mol
 
 **Promoção:** 20% de desconto em qualquer pedido na primeira comissão.
 
-Esses preços aparecem em três lugares do código: a tabela `id="precos"` e os `data-preco` no `index.html`, e o texto `INSTRUCOES` do assistente em `api/assistente.js`.
+Esses preços aparecem em quatro lugares do código: a tabela `id="precos"` e os `data-preco` no `index.html`, o texto `INSTRUCOES` do assistente em `api/assistente.js` e as traduções em inglês e espanhol em `idioma/textos.js` (chaves `preco.*`, `item.*.preco` e `cada.*`). Nos três idiomas os preços são em reais (R$).
 
 ## Texto original de apresentação (escrito pelo Flua Fox)
 

@@ -8,7 +8,20 @@
 <meta property="og:title" content="Flua Fox · Edição de MMV e AMV">
 <meta property="og:image" content="midia/estetica/estetica-05.webp">
 <meta name="theme-color" content="#141218">
-<script>document.documentElement.className = 'com-js';</script>
+<script>
+document.documentElement.className = 'com-js';
+// Se o idioma não for português, esconde a página até os textos serem trocados (no fim do <body>),
+// para não piscar em português. A trava de 1,5 s mostra a página mesmo se algo falhar.
+(function () {
+  var l = new URLSearchParams(location.search).get('lang');
+  try { l = l || localStorage.getItem('flua-idioma'); } catch (e) {}
+  l = l || String((navigator.languages || [navigator.language || ''])[0]).slice(0, 2).toLowerCase();
+  if (l !== 'en' && l !== 'es') return;
+  document.documentElement.classList.add('idioma-espera');
+  setTimeout(function () { document.documentElement.classList.remove('idioma-espera'); }, 1500);
+})();
+</script>
+<style>.idioma-espera body{opacity:0}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@700;800;900&display=swap" rel="stylesheet">
@@ -51,7 +64,12 @@
             transition:transform .45s cubic-bezier(.65,0,.25,1),width .45s cubic-bezier(.65,0,.25,1);pointer-events:none}
   .aba-drive{white-space:nowrap;text-decoration:none;font-size:.88rem;font-weight:600;padding:.42rem .9rem;border-radius:999px;border:1px solid rgba(143,180,154,.5);color:var(--green);transition:background .25s,color .25s}
   .aba-drive:hover{background:var(--green);color:#141218}
-  @media (max-width:720px){.guias .logo{display:none}.abas{margin:0}.guias{gap:.5rem;padding:0 .6rem}}
+  /* idioma (PT / EN / ES): só aparece com JavaScript, que é quem troca os textos */
+  .idioma{appearance:none;-webkit-appearance:none;font:inherit;font-size:.8rem;font-weight:600;letter-spacing:.04em;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.38rem .65rem;cursor:pointer;transition:color .25s,border-color .25s}
+  .idioma:hover,.idioma:focus-visible{color:var(--text);border-color:var(--purple-soft);outline:none}
+  .idioma option{background:var(--card);color:var(--text)}
+  html:not(.com-js) .idioma{display:none}
+  @media (max-width:720px){.guias .logo{display:none}.abas{margin:0}.guias{gap:.5rem;padding:0 .6rem}.idioma{padding:.34rem .45rem}}
 
   /* ---------- painéis (cada guia mostra um) ---------- */
   .com-js .painel{display:none}
@@ -260,17 +278,22 @@
 </head>
 <body>
 
-<nav class="guias" id="guias" aria-label="Seções do site">
+<nav class="guias" id="guias" aria-label="Seções do site" data-t-aria="nav.aria">
   <a class="logo" href="#inicio">flua fox</a>
   <div class="abas" role="tablist">
-    <a href="#inicio" role="tab" data-aba="inicio">Início</a>
-    <a href="#videos" role="tab" data-aba="videos">Vídeos</a>
-    <a href="#esteticas" role="tab" data-aba="esteticas">Estéticas</a>
-    <a href="#precos" role="tab" data-aba="precos">Preços</a>
-    <a href="#contato" role="tab" data-aba="contato">Pedido</a>
+    <a href="#inicio" role="tab" data-aba="inicio" data-t="aba.inicio">Início</a>
+    <a href="#videos" role="tab" data-aba="videos" data-t="aba.videos">Vídeos</a>
+    <a href="#esteticas" role="tab" data-aba="esteticas" data-t="aba.esteticas">Estéticas</a>
+    <a href="#precos" role="tab" data-aba="precos" data-t="aba.precos">Preços</a>
+    <a href="#contato" role="tab" data-aba="contato" data-t="aba.contato">Pedido</a>
     <span class="marcador" aria-hidden="true"></span>
   </div>
   <a class="aba-drive" href="https://drive.google.com/drive/folders/1kwpbWrGybhAyMcZIsQZHupuuossqiZsX?usp=sharing" target="_blank" rel="noopener">Drive <span aria-hidden="true">↗</span></a>
+  <select class="idioma" id="idioma" aria-label="Idioma" data-t-aria="idioma.aria">
+    <option value="pt" lang="pt-BR">PT</option>
+    <option value="en" lang="en">EN</option>
+    <option value="es" lang="es">ES</option>
+  </select>
 </nav>
 
 <header class="hero painel" id="inicio">
@@ -280,10 +303,10 @@
   </div>
   <div class="meio">
     <div>
-      <p>Oi, eu sou o <b>Flua Fox</b>, ou Ethan. Edito <b>MMV</b> e <b>AMV</b>, e também faço ilustração, thumbnail e poster.</p>
+      <p data-t="hero.texto">Oi, eu sou o <b>Flua Fox</b>, ou Ethan. Edito <b>MMV</b> e <b>AMV</b>, e também faço ilustração, thumbnail e poster.</p>
       <div class="acoes">
-        <a class="btn zap" href="#contato">Fazer pedido</a>
-        <a class="btn vidro" href="#videos">Ver vídeos</a>
+        <a class="btn zap" href="#contato" data-t="hero.pedido">Fazer pedido</a>
+        <a class="btn vidro" href="#videos" data-t="hero.videos">Ver vídeos</a>
       </div>
     </div>
   </div>
@@ -293,8 +316,8 @@
 <main class="wrap">
 
   <section id="videos" class="painel">
-    <h2>Vídeos</h2>
-    <p class="sub">Dá o play direto aqui. São curtos, de 10 segundos a 1 minuto.</p>
+    <h2 data-t="aba.videos">Vídeos</h2>
+    <p class="sub" data-t="videos.sub">Dá o play direto aqui. São curtos, de 10 segundos a 1 minuto.</p>
     <div class="palco">
       <div class="grid">
         <div class="vid"><video controls preload="none" playsinline poster="midia/capas/mmv-03.jpg" src="midia/mmv/mmv-03.mp4"></video><div class="info">MMV 1<span>0:36</span></div></div>
@@ -305,37 +328,37 @@
         <div class="vid"><video controls preload="none" playsinline poster="midia/capas/mmv-09.jpg" src="midia/mmv/mmv-09.mp4"></video><div class="info">MMV 6<span>0:09</span></div></div>
         <div class="vid"><video controls preload="none" playsinline poster="midia/capas/amv-01.jpg" src="midia/amv/amv-01.mp4"></video><div class="info">AMV<span>0:52</span></div></div>
         <a class="drive-card" href="https://drive.google.com/drive/folders/1kwpbWrGybhAyMcZIsQZHupuuossqiZsX?usp=sharing" target="_blank" rel="noopener">
-          <b>Tem mais no Drive</b>
-          <span>Todas as edições, inclusive as que não couberam aqui.</span>
-          <em>Abrir Google Drive ↗</em>
+          <b data-t="drive.titulo">Tem mais no Drive</b>
+          <span data-t="drive.texto">Todas as edições, inclusive as que não couberam aqui.</span>
+          <em data-t="drive.abrir">Abrir Google Drive ↗</em>
         </a>
       </div>
 
-      <aside class="mascote" aria-label="Fox, o mascote">
+      <aside class="mascote" aria-label="Fox, o mascote" data-t-aria="mascote.aria">
         <figure class="fig cartao">
-          <span class="balao">dá o play!</span>
-          <img src="midia/personagem/fox-abraco.png" alt="Fox de braços abertos, com corações nos olhos" loading="lazy">
-          <figcaption>o Fox</figcaption>
+          <span class="balao" data-t="fox.play">dá o play!</span>
+          <img src="midia/personagem/fox-abraco.png" alt="Fox de braços abertos, com corações nos olhos" loading="lazy" data-t-alt="fox1.alt">
+          <figcaption data-t="fox1.leg">o Fox</figcaption>
         </figure>
         <figure class="fig cartao">
-          <img src="midia/personagem/fox-retrato.png" alt="Retrato do Fox com fogo azul" loading="lazy">
-          <figcaption>modo sério</figcaption>
+          <img src="midia/personagem/fox-retrato.png" alt="Retrato do Fox com fogo azul" loading="lazy" data-t-alt="fox2.alt">
+          <figcaption data-t="fox2.leg">modo sério</figcaption>
         </figure>
         <figure class="fig cartao">
-          <img src="midia/personagem/fox-sketch.png" alt="Esboço do Fox de camiseta roxa, assinado Ethan" loading="lazy">
-          <figcaption>esboço</figcaption>
+          <img src="midia/personagem/fox-sketch.png" alt="Esboço do Fox de camiseta roxa, assinado Ethan" loading="lazy" data-t-alt="fox3.alt">
+          <figcaption data-t="fox3.leg">esboço</figcaption>
         </figure>
         <figure class="fig solto">
-          <a class="balao dir" href="https://wa.me/554796240480" target="_blank" rel="noopener">me chama!</a>
-          <img src="midia/personagem/fox-chibi.png" alt="Fox em versão chibi, sentado" loading="lazy">
+          <a class="balao dir" href="https://wa.me/554796240480" target="_blank" rel="noopener" data-t="fox.chama">me chama!</a>
+          <img src="midia/personagem/fox-chibi.png" alt="Fox em versão chibi, sentado" loading="lazy" data-t-alt="fox4.alt">
         </figure>
       </aside>
     </div>
   </section>
 
   <section id="esteticas" class="painel">
-    <h2>Estéticas</h2>
-    <p class="sub">Frames de algumas edições. Clica para ver em tamanho cheio.</p>
+    <h2 data-t="aba.esteticas">Estéticas</h2>
+    <p class="sub" data-t="esteticas.sub">Frames de algumas edições. Clica para ver em tamanho cheio.</p>
     <div class="shots">
       <a href="midia/estetica/estetica-01.png" target="_blank"><img src="midia/estetica/estetica-01.png" alt="Estética 1" loading="lazy"></a>
       <a href="midia/estetica/estetica-02.png" target="_blank"><img src="midia/estetica/estetica-02.png" alt="Estética 2" loading="lazy"></a>
@@ -348,87 +371,87 @@
   </section>
 
   <section id="precos" class="painel">
-    <h2>Preços</h2>
-    <p class="sub">Se o que você quer não está aqui, me pergunta.</p>
+    <h2 data-t="aba.precos">Preços</h2>
+    <p class="sub" data-t="precos.sub">Se o que você quer não está aqui, me pergunta.</p>
     <div class="prices">
       <div class="box">
-        <h3>Edição</h3>
-        <div class="row"><span>MMV<small>ou R$ 2,50 por segundo</small></span><b>R$ 150/min</b></div>
-        <div class="row"><span>AMV<small>ou R$ 1,50 por segundo</small></span><b>R$ 90/min</b></div>
-        <div class="row"><span>Estética de vídeo</span><b>R$ 15</b></div>
-        <div class="row"><span>Vídeo comum (não geek)<small>até 8 min, ou R$ 12,50 por minuto</small></span><b>R$ 100</b></div>
+        <h3 data-t="setor.edicao">Edição</h3>
+        <div class="row"><span>MMV<small data-t="preco.mmv">ou R$ 2,50 por segundo</small></span><b>R$ 150/min</b></div>
+        <div class="row"><span>AMV<small data-t="preco.amv">ou R$ 1,50 por segundo</small></span><b>R$ 90/min</b></div>
+        <div class="row"><span data-t="item.estetica">Estética de vídeo</span><b>R$ 15</b></div>
+        <div class="row"><span><span data-t="item.comum">Vídeo comum (não geek)</span><small data-t="preco.comum">até 8 min, ou R$ 12,50 por minuto</small></span><b>R$ 100</b></div>
       </div>
       <div class="box">
-        <h3>Ilustração</h3>
-        <div class="row"><span>Foto de perfil</span><b>R$ 25</b></div>
-        <div class="row"><span>Personagem completo</span><b>R$ 45</b></div>
-        <h3 style="margin-top:1.2rem">Design</h3>
+        <h3 data-t="setor.ilustracao">Ilustração</h3>
+        <div class="row"><span data-t="item.perfil">Foto de perfil</span><b>R$ 25</b></div>
+        <div class="row"><span data-t="item.personagem">Personagem completo</span><b>R$ 45</b></div>
+        <h3 style="margin-top:1.2rem" data-t="setor.design">Design</h3>
         <div class="row"><span>Thumbnail</span><b>R$ 40</b></div>
-        <div class="row"><span>Poster</span><b>R$ 50</b></div>
+        <div class="row"><span data-t="item.poster">Poster</span><b>R$ 50</b></div>
       </div>
     </div>
-    <div class="promo">É a sua primeira vez comigo? Você ganha <b>20% de desconto</b> em qualquer pedido.</div>
+    <div class="promo" data-t="promo">É a sua primeira vez comigo? Você ganha <b>20% de desconto</b> em qualquer pedido.</div>
   </section>
 
   <section id="contato" class="contato painel">
-    <h2>Fazer pedido</h2>
-    <p>Escolhe o tipo de comissão e depois o que você quer. Quando clicar no botão, o WhatsApp abre com a mensagem pronta, é só enviar. O valor aqui é uma estimativa e a gente acerta os detalhes na conversa.</p>
+    <h2 data-t="hero.pedido">Fazer pedido</h2>
+    <p data-t="contato.texto">Escolhe o tipo de comissão e depois o que você quer. Quando clicar no botão, o WhatsApp abre com a mensagem pronta, é só enviar. O valor aqui é uma estimativa e a gente acerta os detalhes na conversa.</p>
 
     <form id="pedido" class="pedido" autocomplete="off" onsubmit="return false">
       <div class="passo">
-        <span class="num-passo">1</span> Que tipo de comissão?
+        <span class="num-passo">1</span> <span data-t="passo1">Que tipo de comissão?</span>
       </div>
       <div class="setores">
-        <label class="setor"><input type="radio" name="setor" value="edicao"><b>Edição</b><small>MMV, AMV, estética e vídeo comum</small></label>
-        <label class="setor"><input type="radio" name="setor" value="ilustracao"><b>Ilustração</b><small>foto de perfil e personagem</small></label>
-        <label class="setor"><input type="radio" name="setor" value="design"><b>Design</b><small>thumbnail e poster</small></label>
+        <label class="setor"><input type="radio" name="setor" value="edicao"><b data-t="setor.edicao">Edição</b><small data-t="setor.edicao.sub">MMV, AMV, estética e vídeo comum</small></label>
+        <label class="setor"><input type="radio" name="setor" value="ilustracao"><b data-t="setor.ilustracao">Ilustração</b><small data-t="setor.ilustracao.sub">foto de perfil e personagem</small></label>
+        <label class="setor"><input type="radio" name="setor" value="design"><b data-t="setor.design">Design</b><small data-t="setor.design.sub">thumbnail e poster</small></label>
       </div>
 
       <div id="p-etapa2" class="etapa2" hidden>
-        <div class="passo"><span class="num-passo">2</span> O que você quer?</div>
+        <div class="passo"><span class="num-passo">2</span> <span data-t="passo2">O que você quer?</span></div>
 
         <div class="itens" data-setor="edicao" hidden>
-          <label class="item"><span>MMV<small>R$ 2,50 por segundo · R$ 150/min</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="MMV" data-preco="2.5" data-un="s" placeholder="0"> seg</span></label>
-          <label class="item"><span>AMV<small>R$ 1,50 por segundo · R$ 90/min</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="AMV" data-preco="1.5" data-un="s" placeholder="0"> seg</span></label>
-          <label class="item"><span>Estética de vídeo<small>R$ 15 cada</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="Estética de vídeo" data-preco="15" data-un="x" placeholder="0"> un.</span></label>
-          <label class="item"><span>Vídeo comum (não geek)<small>R$ 12,50 por minuto · 8 min = R$ 100</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="Edição de vídeo (não geek)" data-preco="12.5" data-un="min" placeholder="0"> min</span></label>
+          <label class="item"><span>MMV<small data-t="item.mmv.preco">R$ 2,50 por segundo · R$ 150/min</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="MMV" data-preco="2.5" data-un="s" placeholder="0"> <span data-t="un.seg">seg</span></span></label>
+          <label class="item"><span>AMV<small data-t="item.amv.preco">R$ 1,50 por segundo · R$ 90/min</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="AMV" data-preco="1.5" data-un="s" placeholder="0"> <span data-t="un.seg">seg</span></span></label>
+          <label class="item"><span><span data-t="item.estetica">Estética de vídeo</span><small data-t="cada.15">R$ 15 cada</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="Estética de vídeo" data-preco="15" data-un="x" placeholder="0"> <span data-t="un.un">un.</span></span></label>
+          <label class="item"><span><span data-t="item.comum">Vídeo comum (não geek)</span><small data-t="item.comum.preco">R$ 12,50 por minuto · 8 min = R$ 100</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="Edição de vídeo (não geek)" data-preco="12.5" data-un="min" placeholder="0"> min</span></label>
         </div>
         <div class="itens" data-setor="ilustracao" hidden>
-          <label class="item"><span>Foto de perfil<small>R$ 25 cada</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="Ilustração de foto de perfil" data-preco="25" data-un="x" placeholder="0"> un.</span></label>
-          <label class="item"><span>Personagem completo<small>R$ 45 cada</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="Ilustração de personagem completo" data-preco="45" data-un="x" placeholder="0"> un.</span></label>
+          <label class="item"><span><span data-t="item.perfil">Foto de perfil</span><small data-t="cada.25">R$ 25 cada</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="Ilustração de foto de perfil" data-preco="25" data-un="x" placeholder="0"> <span data-t="un.un">un.</span></span></label>
+          <label class="item"><span><span data-t="item.personagem">Personagem completo</span><small data-t="cada.45">R$ 45 cada</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="Ilustração de personagem completo" data-preco="45" data-un="x" placeholder="0"> <span data-t="un.un">un.</span></span></label>
         </div>
         <div class="itens" data-setor="design" hidden>
-          <label class="item"><span>Thumbnail<small>R$ 40 cada</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="Thumbnail" data-preco="40" data-un="x" placeholder="0"> un.</span></label>
-          <label class="item"><span>Poster<small>R$ 50 cada</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="Poster" data-preco="50" data-un="x" placeholder="0"> un.</span></label>
+          <label class="item"><span>Thumbnail<small data-t="cada.40">R$ 40 cada</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="Thumbnail" data-preco="40" data-un="x" placeholder="0"> <span data-t="un.un">un.</span></span></label>
+          <label class="item"><span><span data-t="item.poster">Poster</span><small data-t="cada.50">R$ 50 cada</small></span><span class="campo"><input type="number" min="0" step="1" inputmode="numeric" data-nome="Poster" data-preco="50" data-un="x" placeholder="0"> <span data-t="un.un">un.</span></span></label>
         </div>
 
-        <div class="passo"><span class="num-passo">3</span> Detalhes</div>
+        <div class="passo"><span class="num-passo">3</span> <span data-t="passo3">Detalhes</span></div>
         <div class="extras">
-          <label>Seu nome<input type="text" id="p-nome" placeholder="opcional" data-fox-escrita="tracos"></label>
-          <label data-setor="edicao">Música<input type="text" data-rotulo="Música" placeholder="nome ou link" data-fox-escrita="tracos"></label>
-          <label data-setor="edicao">Anime ou mangá<input type="text" data-rotulo="Anime/mangá" placeholder="ex.: Blue Lock" data-fox-escrita></label>
-          <label data-setor="ilustracao">Personagem<input type="text" data-rotulo="Personagem" placeholder="quem é, ou link de referência" data-fox-escrita="tracos"></label>
-          <label data-setor="ilustracao">Estilo ou pose<input type="text" data-rotulo="Estilo/pose" placeholder="ex.: chibi, de corpo inteiro" data-fox-escrita></label>
-          <label data-setor="design">Tema ou título<input type="text" data-rotulo="Tema/título" placeholder="o texto ou assunto da arte" data-fox-escrita></label>
-          <label data-setor="design">Onde vai usar<input type="text" data-rotulo="Uso" placeholder="ex.: YouTube, evento, Instagram" data-fox-escrita></label>
-          <label>Prazo<input type="text" id="p-prazo" placeholder="ex.: até dia 20" data-fox-escrita></label>
-          <label class="full">Mais alguma coisa?<textarea id="p-obs" rows="2" placeholder="ideia, referência, cores..." data-fox-escrita></textarea></label>
-          <label class="check"><input type="checkbox" id="p-primeira"> É a minha primeira comissão com você (20% off)</label>
+          <label><span data-t="campo.nome">Seu nome</span><input type="text" id="p-nome" placeholder="opcional" data-t-ph="campo.nome.ph" data-fox-escrita="tracos"></label>
+          <label data-setor="edicao"><span data-t="campo.musica">Música</span><input type="text" data-rotulo="Música" placeholder="nome ou link" data-t-ph="campo.musica.ph" data-fox-escrita="tracos"></label>
+          <label data-setor="edicao"><span data-t="campo.anime">Anime ou mangá</span><input type="text" data-rotulo="Anime/mangá" placeholder="ex.: Blue Lock" data-t-ph="campo.anime.ph" data-fox-escrita></label>
+          <label data-setor="ilustracao"><span data-t="campo.personagem">Personagem</span><input type="text" data-rotulo="Personagem" placeholder="quem é, ou link de referência" data-t-ph="campo.personagem.ph" data-fox-escrita="tracos"></label>
+          <label data-setor="ilustracao"><span data-t="campo.estilo">Estilo ou pose</span><input type="text" data-rotulo="Estilo/pose" placeholder="ex.: chibi, de corpo inteiro" data-t-ph="campo.estilo.ph" data-fox-escrita></label>
+          <label data-setor="design"><span data-t="campo.tema">Tema ou título</span><input type="text" data-rotulo="Tema/título" placeholder="o texto ou assunto da arte" data-t-ph="campo.tema.ph" data-fox-escrita></label>
+          <label data-setor="design"><span data-t="campo.uso">Onde vai usar</span><input type="text" data-rotulo="Uso" placeholder="ex.: YouTube, evento, Instagram" data-t-ph="campo.uso.ph" data-fox-escrita></label>
+          <label><span data-t="campo.prazo">Prazo</span><input type="text" id="p-prazo" placeholder="ex.: até dia 20" data-t-ph="campo.prazo.ph" data-fox-escrita></label>
+          <label class="full"><span data-t="campo.obs">Mais alguma coisa?</span><textarea id="p-obs" rows="2" placeholder="ideia, referência, cores..." data-t-ph="campo.obs.ph" data-fox-escrita></textarea></label>
+          <label class="check"><input type="checkbox" id="p-primeira"> <span data-t="campo.primeira">É a minha primeira comissão com você (20% off)</span></label>
         </div>
       </div>
 
       <div class="resumo">
         <div>
-          <span class="rotulo">Total estimado</span>
+          <span class="rotulo" data-t="resumo.total">Total estimado</span>
           <strong id="p-total">R$ 0,00</strong>
           <span id="p-desc" class="desc"></span>
         </div>
-        <a id="p-enviar" class="btn zap" href="https://wa.me/554796240480" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+        <a id="p-enviar" class="btn zap" href="https://wa.me/554796240480" target="_blank" rel="noopener" data-t="resumo.enviar">Enviar pedido no WhatsApp</a>
       </div>
-      <p id="p-aviso" class="aviso">Escolhe o tipo de comissão para ver as opções, ou clica no botão para só conversar.</p>
+      <p id="p-aviso" class="aviso" data-t="resumo.aviso">Escolhe o tipo de comissão para ver as opções, ou clica no botão para só conversar.</p>
     </form>
 
-    <p class="direto">Prefere falar direto? <a href="https://wa.me/554796240480" target="_blank" rel="noopener">+55 47 9624-0480</a></p>
+    <p class="direto"><span data-t="direto">Prefere falar direto?</span> <a href="https://wa.me/554796240480" target="_blank" rel="noopener">+55 47 9624-0480</a></p>
   </section>
 
 </main>
@@ -441,25 +464,103 @@
      A janela do chat e o botão "fala comigo" ficam em #assist. Veja AGENTS.md → "Assistente de IA". -->
 <span class="fox-oculto" id="fox-estado" aria-live="polite"></span>
 <div class="assist" id="assist">
-  <div class="assist-janela" id="assist-janela" role="dialog" aria-label="Assistente do Flua Fox" data-fox-painel hidden>
+  <div class="assist-janela" id="assist-janela" role="dialog" aria-label="Assistente do Flua Fox" data-t-aria="assist.aria" data-fox-painel hidden>
     <div class="assist-topo">
-      <div><b>Assistente do Fox</b><small>tira dúvidas sobre serviços e preços</small></div>
-      <button class="assist-fechar" type="button" id="assist-fechar" aria-label="Fechar assistente">×</button>
+      <div><b data-t="assist.titulo">Assistente do Fox</b><small data-t="assist.sub">tira dúvidas sobre serviços e preços</small></div>
+      <button class="assist-fechar" type="button" id="assist-fechar" aria-label="Fechar assistente" data-t-aria="assist.fechar">×</button>
     </div>
     <div class="assist-msgs" id="assist-msgs" aria-live="polite">
-      <div class="assist-msg dele">Oi! Eu ajudo com dúvidas sobre os serviços, os preços e como fazer um pedido. Pergunta aí.</div>
+      <div class="assist-msg dele" data-t="assist.ola">Oi! Eu ajudo com dúvidas sobre os serviços, os preços e como fazer um pedido. Pergunta aí.</div>
     </div>
     <form class="assist-form" id="assist-form" autocomplete="off">
-      <input type="text" id="assist-texto" maxlength="600" placeholder="ex.: quanto fica um MMV de 30 s?" aria-label="Sua pergunta" data-fox-chat>
-      <button type="submit" id="assist-enviar">Enviar</button>
+      <input type="text" id="assist-texto" maxlength="600" placeholder="ex.: quanto fica um MMV de 30 s?" aria-label="Sua pergunta" data-t-ph="assist.ph" data-t-aria="assist.pergunta" data-fox-chat>
+      <button type="submit" id="assist-enviar" data-t="assist.enviar">Enviar</button>
     </form>
-    <p class="assist-rodape">Respostas geradas por IA (Gemini), podem errar. O valor final é combinado no <a href="https://wa.me/554796240480" target="_blank" rel="noopener">WhatsApp</a>.</p>
+    <p class="assist-rodape" data-t="assist.rodape">Respostas geradas por IA (Gemini), podem errar. O valor final é combinado no <a href="https://wa.me/554796240480" target="_blank" rel="noopener">WhatsApp</a>.</p>
   </div>
   <button class="assist-botao" type="button" id="assist-botao" aria-expanded="false" aria-controls="assist-janela">
-<i aria-hidden="true"></i> dúvidas? fala comigo
+<i aria-hidden="true"></i> <span data-t="assist.botao">dúvidas? fala comigo</span>
   </button>
 </div>
 
+<script src="idioma/textos.js"></script>
+<script>
+// Idioma: PT (o próprio HTML), EN e ES (traduções em idioma/textos.js). A escolha fica no localStorage
+// (flua-idioma); na primeira visita vale o idioma do navegador. ?lang=en no endereço também funciona.
+// Elementos marcados: data-t (conteúdo), data-t-ph (placeholder), data-t-aria (aria-label), data-t-alt (alt).
+// t('frase em português', {v: ...}) traduz as frases montadas pelos scripts abaixo.
+var idioma = (function () {
+  var GUARDA = 'flua-idioma';
+  var LANG = { pt: 'pt-BR', en: 'en', es: 'es' };
+  var ATRIBUTOS = { 'data-t-ph': 'placeholder', 'data-t-aria': 'aria-label', 'data-t-alt': 'alt' };
+  var originais = new Map(), ouvintes = [];
+  var meta = document.querySelector('meta[name="description"]');
+  var tituloPt = document.title, descricaoPt = meta ? meta.content : '';
+
+  function escolher() {
+    var pedido = new URLSearchParams(location.search).get('lang');
+    if (LANG[pedido]) return pedido;
+    try { var salvo = localStorage.getItem(GUARDA); if (LANG[salvo]) return salvo; } catch (e) {}
+    var langs = navigator.languages || [navigator.language || ''];
+    for (var i = 0; i < langs.length; i++) {
+      var l = String(langs[i]).slice(0, 2).toLowerCase();
+      if (LANG[l]) return l;
+    }
+    return 'pt';
+  }
+  var atual = escolher();
+
+  function dicionario() { return atual !== 'pt' && window.TEXTOS ? TEXTOS[atual] || {} : {}; }
+  function tem(dic, chave) { return Object.prototype.hasOwnProperty.call(dic, chave); }
+
+  // frase em português → frase no idioma atual (sem tradução, fica em português)
+  function t(chave, vars) {
+    var dic = dicionario(), s = tem(dic, chave) ? dic[chave] : chave;
+    return vars ? s.replace(/\{(\w+)\}/g, function (m, k) { return k in vars ? String(vars[k]) : m; }) : s;
+  }
+
+  function trocar(el, onde, chave) {
+    var orig = originais.get(el);
+    if (!orig) { orig = {}; originais.set(el, orig); }
+    if (!(onde in orig)) orig[onde] = onde === 'html' ? el.innerHTML : el.getAttribute(onde);
+    var dic = dicionario(), novo = tem(dic, chave) ? dic[chave] : orig[onde];
+    if (onde === 'html') { if (el.innerHTML !== novo) el.innerHTML = novo; } // só textos fixos de textos.js
+    else if (novo != null) el.setAttribute(onde, novo);
+  }
+
+  function aplicar() {
+    var dic = dicionario();
+    document.documentElement.lang = LANG[atual];
+    document.title = dic.titulo || tituloPt;
+    if (meta) meta.content = dic.descricao || descricaoPt;
+    document.querySelectorAll('[data-t]').forEach(function (el) { trocar(el, 'html', el.dataset.t); });
+    Object.keys(ATRIBUTOS).forEach(function (a) {
+      document.querySelectorAll('[' + a + ']').forEach(function (el) { trocar(el, ATRIBUTOS[a], el.getAttribute(a)); });
+    });
+    document.querySelectorAll('.shots img').forEach(function (img, i) {
+      img.alt = (dic['estetica.alt'] || 'Estética') + ' ' + (i + 1);
+    });
+    var sel = document.getElementById('idioma');
+    if (sel) sel.value = atual;
+    ouvintes.forEach(function (fn) { try { fn(atual); } catch (e) {} });
+    document.documentElement.classList.remove('idioma-espera');
+  }
+
+  document.getElementById('idioma').addEventListener('change', function (e) {
+    if (!LANG[e.target.value]) return;
+    atual = e.target.value;
+    try { localStorage.setItem(GUARDA, atual); } catch (err) {}
+    aplicar();
+  });
+
+  window.t = t;
+  return {
+    atual: function () { return atual; },
+    aoMudar: function (fn) { ouvintes.push(fn); },
+    aplicar: aplicar
+  };
+})();
+</script>
 <script src="fox/fox-arte.js"></script>
 <script src="fox/fox.js"></script>
 <script>
@@ -499,10 +600,13 @@ var mascote = null;
         try { pos ? localStorage.setItem(GUARDA, JSON.stringify(pos)) : localStorage.removeItem(GUARDA); } catch (e) {}
       },
       aoMudar: function (nome) {
-        estado.textContent = nome === 'placa' ? 'O Fox levantou uma placa: “para aí, filha da mãe”.' : nome === 'tonto' ? 'O Fox ficou tonto.' : '';
+        estado.textContent = nome === 'placa' ? t('O Fox levantou uma placa: “para aí, filha da mãe”.') : nome === 'tonto' ? t('O Fox ficou tonto.') : '';
       }
     });
   } catch (e) { mascote = null; return semFox(); }
+  // o fox.js escreve o rótulo do botão em português uma vez só; aqui ele acompanha o idioma
+  var botaoFox = document.querySelector('button[aria-label^="Fox."]');
+  idioma.aoMudar(function () { if (botaoFox) botaoFox.setAttribute('aria-label', t('Fox. Arraste, toque ou mova com as setas.')); });
   addEventListener('pagehide', function (e) { if (!e.persisted && mascote) { mascote.destruir(); mascote = null; } });
 })();
 </script>
@@ -587,6 +691,10 @@ var mascote = null;
 
   mostrar(location.hash.slice(1), false);
   if (abaAtual() === 'contato' && mascote) mascote.comprar(); // site aberto direto em #contato
+  // trocar o idioma muda a largura das abas
+  idioma.aoMudar(function () {
+    moverMarcador(abas.filter(function (a) { return a.getAttribute('aria-selected') === 'true'; })[0]);
+  });
   // as fontes mudam a largura das abas; reposiciona o marcador quando carregarem
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
     moverMarcador(abas.filter(function (a) { return a.getAttribute('aria-selected') === 'true'; })[0]);
@@ -601,7 +709,12 @@ var mascote = null;
   var form = document.getElementById('pedido');
   var link = document.getElementById('p-enviar');
   var aviso = document.getElementById('p-aviso');
-  var real = function (v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  // sempre em reais; em inglês o decimal é com ponto (R$ 1,234.50), em português e espanhol com vírgula
+  var real = function (v) {
+    var en = idioma.atual() === 'en', s = v.toFixed(2);
+    if (!en) s = s.replace('.', ',');
+    return 'R$ ' + s.replace(/\B(?=(\d{3})+(?!\d))/g, en ? ',' : '.');
+  };
   var val = function (id) { return document.getElementById(id).value.trim(); };
 
   function atualizar() {
@@ -627,8 +740,8 @@ var mascote = null;
       if (!q) return;
       var preco = q * Number(c.dataset.preco);
       subtotal += preco;
-      var qtd = c.dataset.un === 's' ? q + ' segundos' : c.dataset.un === 'min' ? q + ' min' : q + 'x';
-      linhas.push('• ' + c.dataset.nome + ' (' + qtd + '): ' + real(preco));
+      var qtd = c.dataset.un === 's' ? t('{n} segundos', { n: q }) : c.dataset.un === 'min' ? q + ' min' : q + 'x';
+      linhas.push('• ' + t(c.dataset.nome) + ' (' + qtd + '): ' + real(preco));
     });
 
     var primeira = document.getElementById('p-primeira').checked;
@@ -639,34 +752,36 @@ var mascote = null;
       elTotal.textContent = real(total);
       elTotal.classList.remove('pulso'); void elTotal.offsetWidth; elTotal.classList.add('pulso');
     }
-    document.getElementById('p-desc').textContent = desconto ? 'com 20% de desconto (−' + real(desconto) + ')' : '';
+    document.getElementById('p-desc').textContent = desconto ? t('com 20% de desconto (−{v})', { v: real(desconto) }) : '';
     aviso.hidden = !!setor;
 
+    // a mensagem sai no idioma escolhido no site, para o cliente entender o que está enviando
     var nome = val('p-nome');
-    var msg = 'Oi, Flua Fox! ' + (nome ? 'Aqui é ' + nome + '. ' : '') + 'Vim pelo seu site';
+    var msg = t('Oi, Flua Fox!') + ' ' + (nome ? t('Aqui é {nome}.', { nome: nome }) + ' ' : '');
     if (linhas.length) {
-      msg += ' e quero fazer um pedido de ' + NOMES[setor] + ':\n\n' + linhas.join('\n');
-      if (desconto) msg += '\n\nSubtotal: ' + real(subtotal) + '\nDesconto de primeira comissão (20%): −' + real(desconto);
-      msg += '\nTotal estimado: ' + real(total);
+      msg += t('Vim pelo seu site e quero fazer um pedido de {setor}:', { setor: t(NOMES[setor]) }) + '\n\n' + linhas.join('\n');
+      if (desconto) msg += '\n\n' + t('Subtotal: {v}', { v: real(subtotal) }) + '\n' + t('Desconto de primeira comissão (20%): −{v}', { v: real(desconto) });
+      msg += '\n' + t('Total estimado: {v}', { v: real(total) });
     } else if (setor) {
-      msg += ' e queria conversar sobre uma comissão de ' + NOMES[setor] + '.';
+      msg += t('Vim pelo seu site e queria conversar sobre uma comissão de {setor}.', { setor: t(NOMES[setor]) });
     } else {
-      msg += ' e queria conversar sobre uma comissão.';
+      msg += t('Vim pelo seu site e queria conversar sobre uma comissão.');
     }
     var extras = [];
     if (setor) form.querySelectorAll('.extras [data-setor="' + setor + '"] input').forEach(function (c) {
-      if (c.value.trim()) extras.push(c.dataset.rotulo + ': ' + c.value.trim());
+      if (c.value.trim()) extras.push(t(c.dataset.rotulo) + ': ' + c.value.trim());
     });
-    if (val('p-prazo')) extras.push('Prazo: ' + val('p-prazo'));
-    if (val('p-obs')) extras.push('Observações: ' + val('p-obs'));
+    if (val('p-prazo')) extras.push(t('Prazo: {v}', { v: val('p-prazo') }));
+    if (val('p-obs')) extras.push(t('Observações: {v}', { v: val('p-obs') }));
     if (extras.length) msg += '\n\n' + extras.join('\n');
-    if (primeira && !linhas.length) msg += '\n\nÉ a minha primeira comissão com você.';
+    if (primeira && !linhas.length) msg += '\n\n' + t('É a minha primeira comissão com você.');
 
     link.href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(msg);
   }
 
   form.addEventListener('input', atualizar);
   form.addEventListener('change', atualizar);
+  idioma.aoMudar(atualizar);
   atualizar();
 })();
 
@@ -736,7 +851,7 @@ var mascote = null;
     ocupado = true; enviar.disabled = true; texto.value = '';
     balao(pergunta, 'minha');
     conversa.push({ de: 'cliente', texto: pergunta });
-    var pensando = balao('pensando…', 'dele pensando');
+    var pensando = balao(t('pensando…'), 'dele pensando');
     // enquanto a IA gera a resposta, a fala é renovada sem parar
     falar(900);
     pararDeFalar();
@@ -746,7 +861,7 @@ var mascote = null;
     fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mensagens: conversa.slice(-12) })
+      body: JSON.stringify({ mensagens: conversa.slice(-12), idioma: idioma.atual() })
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; });
     }).then(function (x) {
@@ -757,18 +872,21 @@ var mascote = null;
         escrever(balao('', 'dele'), x.d.resposta, liberar);
       } else {
         conversa.pop();
-        balao('Não consegui responder agora. Tenta de novo daqui a pouco ou chama no WhatsApp.', 'erro');
+        balao(t('Não consegui responder agora. Tenta de novo daqui a pouco ou chama no WhatsApp.'), 'erro');
         liberar();
       }
     }).catch(function () {
       pararDeFalar();
       pensando.remove();
       conversa.pop();
-      balao('Sem conexão com o assistente. Tenta de novo ou chama no WhatsApp.', 'erro');
+      balao(t('Sem conexão com o assistente. Tenta de novo ou chama no WhatsApp.'), 'erro');
       liberar();
     });
   });
 })();
+
+// Aplica o idioma escolhido depois que tudo foi montado (as partes acima se registram em idioma.aoMudar).
+idioma.aplicar();
 </script>
 
 </body>

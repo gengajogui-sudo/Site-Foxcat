@@ -45,7 +45,20 @@ Abra o `index.html` com dois cliques.
    - Preço: mude na tabela (`id="precos"`) **e** no `data-preco` do campo correspondente do formulário de pedido.
    - Assistente: mude também o texto `INSTRUCOES` em `api/assistente.js`, senão ele vai responder com o preço antigo.
    - Mensagem automática do WhatsApp: está na função `atualizar()` do `<script>` no fim do `index.html`.
-3. Anote no `CHANGELOG.md`.
+3. Mude também em inglês e espanhol, em `idioma/textos.js` (veja "Mudar ou adicionar uma tradução").
+4. Anote no `CHANGELOG.md`.
+
+## Mudar ou adicionar uma tradução
+
+O site tem três idiomas: português (o próprio `index.html`), inglês e espanhol (`idioma/textos.js`). O visitante escolhe no seletor **PT / EN / ES** do topo; a escolha fica salva no navegador. Na primeira visita vale o idioma do navegador. Para mandar um link já em inglês, use `https://sitefoxcat.vercel.app/?lang=en` (ou `?lang=es`).
+
+- **Mudar um texto que já existe:** mude o português no `index.html` e, com a mesma chave (o valor de `data-t`), mude em `en` e `es` no `idioma/textos.js`.
+- **Texto novo no HTML:** ponha `data-t="uma.chave"` no elemento e crie `'uma.chave'` em `en` e em `es`. Para placeholder use `data-t-ph`, para `aria-label` use `data-t-aria` e para `alt` use `data-t-alt`. O texto pode ter `<b>` e links.
+- **Frase montada pelo script** (mensagem do WhatsApp, chat, total): escreva `t('Frase em português {v}', { v: valor })` no script e crie a mesma frase como chave em `en` e `es`.
+- **Esqueceu uma chave?** O site mostra o português naquele ponto, sem erro.
+- **Preços** continuam em reais (R$) nos três idiomas. Em inglês o decimal é com ponto (`R$ 2.50`).
+- **Assistente:** o site manda o idioma junto com a pergunta e `api/assistente.js` pede ao Gemini para responder nele (lista `IDIOMAS`).
+- **Para testar:** troque o idioma no seletor e passe por todas as guias e pelo pedido (os campos de detalhe só aparecem depois de escolher o tipo de comissão).
 
 ## Ligar o assistente de IA (uma vez só)
 
