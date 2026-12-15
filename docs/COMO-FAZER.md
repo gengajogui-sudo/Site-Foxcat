@@ -43,7 +43,31 @@ Abra o `index.html` com dois cliques.
    - Textos: `class="intro"` e a seção `id="contato"`.
    - WhatsApp: busque `554796240480`. Aparece nos links `wa.me`, na variável `ZAP` do `<script>` e no número escrito na seção de pedido.
    - Preço: mude na tabela (`id="precos"`) **e** no `data-preco` do campo correspondente do formulário de pedido.
+   - Assistente: mude também o texto `INSTRUCOES` em `api/assistente.js`, senão ele vai responder com o preço antigo.
    - Mensagem automática do WhatsApp: está na função `atualizar()` do `<script>` no fim do `index.html`.
+3. Anote no `CHANGELOG.md`.
+
+## Ligar o assistente de IA (uma vez só)
+
+O assistente usa o Gemini por uma função do Vercel (`api/assistente.js`). A chave fica escondida no Vercel. **Nunca coloque a chave no `index.html`, no Git nem num chat**: o repositório é público e qualquer um poderia usá-la.
+
+1. Crie a chave em https://aistudio.google.com/apikey (conta Google do dono).
+2. No Vercel: projeto `sitefoxcat` → **Settings → Environment Variables** → **Add**:
+   - Name: `GEMINI_API_KEY`
+   - Value: a chave
+   - Environments: Production (e Preview, se quiser testar)
+3. Opcional: `GEMINI_MODEL` com outro modelo. Sem ela, vale o `MODELO_PADRAO` do arquivo.
+4. Publique de novo (ou Vercel → Deployments → ⋯ → **Redeploy**). Variável nova só vale num deploy novo.
+5. Abra https://sitefoxcat.vercel.app, clique no bonequinho e pergunte algo.
+
+Se aparecer "Não consegui responder agora", veja Vercel → projeto → **Logs**. O erro do Gemini aparece lá.
+
+Cuidado com gastos: qualquer pessoa no site pode fazer perguntas. Use a camada gratuita do Gemini ou ponha um limite de gasto no Google Cloud.
+
+## Trocar o sprite do assistente
+
+1. Salve o sprite em `midia/assistente/` (nome em minúsculas, PNG com fundo transparente).
+2. No `index.html`, troque o `src` da `<img class="assist-sprite">`. Para pixel art, use `class="assist-sprite pixel"`, que mantém os pixels nítidos.
 3. Anote no `CHANGELOG.md`.
 
 ## Mudar cores

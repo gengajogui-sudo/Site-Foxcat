@@ -217,6 +217,39 @@
   .box,.promo{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
   .box:hover{transform:translateY(-3px);border-color:var(--purple)}
 
+  /* ---------- assistente (canto da tela) ---------- */
+  .assist{position:fixed;right:1rem;bottom:1rem;z-index:85;display:flex;flex-direction:column;align-items:flex-end;gap:.7rem}
+  .assist-botao{display:flex;align-items:flex-end;gap:.4rem;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+  .assist-sprite{width:76px;height:auto;image-rendering:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5));animation:boiar 5s ease-in-out infinite;transition:scale .3s cubic-bezier(.2,.7,.2,1)}
+  .assist-sprite.pixel{image-rendering:pixelated}
+  .assist-botao:hover .assist-sprite{scale:1.07}
+  .assist-dica{background:var(--text);color:#141218;font-size:.82rem;font-weight:600;padding:.35rem .7rem;border-radius:12px 12px 3px 12px;margin-bottom:2.6rem;white-space:nowrap}
+  .assist.aberto .assist-dica{display:none}
+  .assist-botao:focus-visible{outline:2px solid var(--purple-soft);outline-offset:4px;border-radius:12px}
+  .assist-janela{width:min(360px,calc(100vw - 2rem));max-height:min(520px,calc(100svh - 62px - 9rem));display:flex;flex-direction:column;
+                 background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,.5);overflow:hidden;
+                 animation:surgir .4s cubic-bezier(.2,.7,.2,1) both}
+  .assist-topo{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;border-bottom:1px solid var(--line)}
+  .assist-topo b{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:1.05rem}
+  .assist-topo small{display:block;color:var(--muted);font-size:.78rem;font-weight:400}
+  .assist-fechar{background:none;border:0;color:var(--muted);font-size:1.4rem;line-height:1;cursor:pointer;padding:.2rem .4rem;border-radius:6px}
+  .assist-fechar:hover{color:var(--text)}
+  .assist-msgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+  .assist-msg{max-width:85%;padding:.55rem .8rem;border-radius:12px;font-size:.92rem;line-height:1.5;white-space:pre-wrap;animation:surgir .35s cubic-bezier(.2,.7,.2,1) both}
+  .assist-msg.dele{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:3px}
+  .assist-msg.minha{align-self:flex-end;background:var(--purple);color:#fff;border-bottom-right-radius:3px}
+  .assist-msg.erro{align-self:flex-start;color:var(--muted);font-size:.85rem;background:none;border:1px dashed var(--line)}
+  .assist-msg.pensando{color:var(--muted)}
+  .assist-form{display:flex;gap:.5rem;padding:.75rem;border-top:1px solid var(--line)}
+  .assist-form input{flex:1;font:inherit;font-size:.92rem;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem .65rem;min-width:0}
+  .assist-form input:focus{outline:none;border-color:var(--purple-soft)}
+  .assist-form button{font:inherit;font-weight:600;font-size:.9rem;background:var(--green);color:#141218;border:0;border-radius:8px;padding:.5rem .9rem;cursor:pointer}
+  .assist-form button:disabled{opacity:.5;cursor:default}
+  .assist-rodape{padding:0 .9rem .7rem;color:var(--muted);font-size:.74rem}
+  .assist-rodape a{color:var(--text)}
+  html:not(.com-js) .assist{display:none}
+  @media (max-width:560px){.assist{right:.6rem;bottom:.6rem}.assist-sprite{width:62px}.assist-dica{display:none}}
+
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   }
@@ -401,6 +434,28 @@
   <div class="wrap">Flua Fox · Ethan M.</div>
 </footer>
 
+<!-- Assistente. O sprite é provisório (fox-chibi): quando os sprites novos chegarem, salve em midia/assistente/ e troque o src do .assist-sprite. -->
+<div class="assist" id="assist">
+  <div class="assist-janela" id="assist-janela" role="dialog" aria-label="Assistente do Flua Fox" hidden>
+    <div class="assist-topo">
+      <div><b>Assistente do Fox</b><small>tira dúvidas sobre serviços e preços</small></div>
+      <button class="assist-fechar" type="button" id="assist-fechar" aria-label="Fechar assistente">×</button>
+    </div>
+    <div class="assist-msgs" id="assist-msgs" aria-live="polite">
+      <div class="assist-msg dele">Oi! Eu ajudo com dúvidas sobre os serviços, os preços e como fazer um pedido. Pergunta aí.</div>
+    </div>
+    <form class="assist-form" id="assist-form" autocomplete="off">
+      <input type="text" id="assist-texto" maxlength="600" placeholder="ex.: quanto fica um MMV de 30 s?" aria-label="Sua pergunta">
+      <button type="submit" id="assist-enviar">Enviar</button>
+    </form>
+    <p class="assist-rodape">Respostas geradas por IA (Gemini), podem errar. O valor final é combinado no <a href="https://wa.me/554796240480" target="_blank" rel="noopener">WhatsApp</a>.</p>
+  </div>
+  <button class="assist-botao" type="button" id="assist-botao" aria-expanded="false" aria-controls="assist-janela">
+    <span class="assist-dica">dúvidas? fala comigo</span>
+    <img class="assist-sprite" src="midia/personagem/fox-chibi.png" alt="Abrir o assistente do Flua Fox">
+  </button>
+</div>
+
 <script>
 // Guias: cada aba do topo mostra uma seção (painel). O endereço muda (#videos, #contato...),
 // então links internos, o botão "voltar" e links compartilhados abrem a guia certa.
@@ -530,6 +585,74 @@
   form.addEventListener('input', atualizar);
   form.addEventListener('change', atualizar);
   atualizar();
+})();
+
+// Assistente: manda a conversa para a função do Vercel (api/assistente.js), que guarda a chave do Gemini.
+// No GitHub Pages não existe a pasta api/, então lá o site chama o endereço do Vercel.
+(function () {
+  var ENDPOINT = /\.vercel\.app$/.test(location.hostname) ? '/api/assistente' : 'https://sitefoxcat.vercel.app/api/assistente';
+  var caixa = document.getElementById('assist');
+  var janela = document.getElementById('assist-janela');
+  var botao = document.getElementById('assist-botao');
+  var msgs = document.getElementById('assist-msgs');
+  var form = document.getElementById('assist-form');
+  var texto = document.getElementById('assist-texto');
+  var enviar = document.getElementById('assist-enviar');
+  var conversa = [];
+  var ocupado = false;
+
+  function abrir(sim) {
+    janela.hidden = !sim;
+    caixa.classList.toggle('aberto', sim);
+    botao.setAttribute('aria-expanded', sim ? 'true' : 'false');
+    if (sim) texto.focus(); else botao.focus();
+  }
+
+  function balao(conteudo, classe) {
+    var el = document.createElement('div');
+    el.className = 'assist-msg ' + classe;
+    el.textContent = conteudo;
+    msgs.appendChild(el);
+    msgs.scrollTop = msgs.scrollHeight;
+    return el;
+  }
+
+  botao.addEventListener('click', function () { abrir(janela.hidden); });
+  document.getElementById('assist-fechar').addEventListener('click', function () { abrir(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !janela.hidden) abrir(false); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pergunta = texto.value.trim();
+    if (!pergunta || ocupado) return;
+    ocupado = true; enviar.disabled = true; texto.value = '';
+    balao(pergunta, 'minha');
+    conversa.push({ de: 'cliente', texto: pergunta });
+    var pensando = balao('pensando…', 'dele pensando');
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mensagens: conversa.slice(-12) })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; });
+    }).then(function (x) {
+      pensando.remove();
+      if (x.ok && x.d.resposta) {
+        balao(x.d.resposta, 'dele');
+        conversa.push({ de: 'assistente', texto: x.d.resposta });
+      } else {
+        conversa.pop();
+        balao('Não consegui responder agora. Tenta de novo daqui a pouco ou chama no WhatsApp.', 'erro');
+      }
+    }).catch(function () {
+      pensando.remove();
+      conversa.pop();
+      balao('Sem conexão com o assistente. Tenta de novo ou chama no WhatsApp.', 'erro');
+    }).then(function () {
+      ocupado = false; enviar.disabled = false; texto.focus();
+    });
+  });
 })();
 </script>
 

@@ -9,6 +9,15 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Converter **MMV 01** e **MMV 02** (estão em HEVC/H.265) e **MMV 07** (`.mov` ProRes, 332 MB) para H.264 e colocar no site. Os originais não estão no repositório. Veja `docs/DADOS.md` → "Vídeos fora do site".
 - Confirmar se o WhatsApp é `47 9624-0480` (8 dígitos) ou `47 9 9624-0480`. O link atual usa `554796240480`.
 - Conferir o novo layout num navegador, no computador e no celular. Ele não foi aberto ao ser feito, porque o PC de quem fez não podia usar a placa de vídeo.
+- **Assistente:** colar a chave `GEMINI_API_KEY` no Vercel e fazer um deploy novo (veja `docs/COMO-FAZER.md`). Sem ela, o assistente responde "Não consegui responder agora".
+- **Assistente:** trocar o sprite provisório (`fox-chibi.png`) pelos sprites que o dono vai mandar.
+- **Assistente:** a função `api/assistente.js` e a janelinha ainda não foram testadas (sem Node no PC e sem navegador aberto). Conferir depois do deploy.
+
+### Adicionado (assistente de IA)
+- Bonequinho no canto de baixo à direita que abre um assistente de conversa, com balão "dúvidas? fala comigo".
+- O assistente responde sobre serviços, preços e como pedir, usando o Gemini por meio de uma função do Vercel (`api/assistente.js`). A chave fica só no Vercel, nunca no site.
+- Limites contra abuso: 12 mensagens de histórico, 600 caracteres por pergunta, respostas curtas, e só os endereços do site podem chamar a função.
+- Aviso na janela de que as respostas são geradas por IA e o valor final é combinado no WhatsApp.
 
 ### Mudado
 - Novo layout baseado no modelo "Grain Archive" que o dono mandou:

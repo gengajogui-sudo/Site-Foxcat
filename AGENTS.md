@@ -17,7 +17,8 @@ O portfólio do **Flua Fox (Ethan M.)**, editor de MMV/AMV, ilustrador e designe
 
 | Caminho | O que é |
 |---|---|
-| `index.html` | O site inteiro, com HTML e CSS juntos. Não tem JavaScript. |
+| `index.html` | O site inteiro, com HTML, CSS e um `<script>` no fim (guias, pedido e assistente) |
+| `api/assistente.js` | Função do Vercel que leva as perguntas do assistente ao Gemini. A chave fica só no Vercel. |
 | `midia/mmv/`, `midia/amv/` | Vídeos em MP4 H.264, já prontos para web |
 | `midia/capas/` | Uma capa `.jpg` por vídeo, com o mesmo nome do vídeo |
 | `midia/estetica/` | Imagens das estéticas |
@@ -36,6 +37,7 @@ O portfólio do **Flua Fox (Ethan M.)**, editor de MMV/AMV, ilustrador e designe
 5. **Conversão de vídeo só no processador**, com `-threads 2`. O dono do PC pediu para não usar a placa de vídeo, então nada de `h264_nvenc`, `qsv` ou `amf`. A conversão é pesada: avise antes de converter vários vídeos.
 6. **Peça aprovação** antes de instalar programas, publicar (push) ou apagar arquivos.
 7. **Não coloque dados pessoais** além dos que já estão em `docs/DADOS.md`.
+8. **Nenhuma chave de API no repositório nem no `index.html`.** O repositório e o site são públicos. A chave do Gemini fica só em `GEMINI_API_KEY`, nas variáveis de ambiente do Vercel, e quem cola é o dono. Não peça a chave no chat.
 
 ## Estilo (pedidos do dono)
 
@@ -63,12 +65,19 @@ O portfólio do **Flua Fox (Ethan M.)**, editor de MMV/AMV, ilustrador e designe
   - o total do pedido pulsando quando muda.
   - Use curvas `cubic-bezier(.2,.7,.2,1)` e durações entre 0,3 e 0,8 s. Nada piscando nem girando.
   - Tudo é desligado com `prefers-reduced-motion`.
-- **Visual simples.** Poucas seções, sem modal e sem filtros.
-- **JavaScript só no formulário de pedido** (seção `id="contato"`, no `<script>` do fim do `index.html`):
+- **Visual simples.** Poucas seções, sem modal e sem filtros. A única janela flutuante é a do assistente.
+- **Assistente de IA** (`#assist`, no canto de baixo à direita, pedido pelo dono em 2026-12-14):
+  - um bonequinho (sprite) que abre uma janelinha de conversa;
+  - o sprite atual é **provisório** (`fox-chibi.png`). O dono vai mandar os sprites próprios: salve em `midia/assistente/` e troque o `src` do `.assist-sprite`. Para pixel art, adicione a classe `pixel`;
+  - as perguntas vão para `api/assistente.js` no Vercel, que chama o Gemini. No GitHub Pages o site chama o endereço do Vercel;
+  - o assistente só sabe o que está em `INSTRUCOES`, dentro de `api/assistente.js` (serviços, preços, como pedir). Ele não inventa dados e manda para o WhatsApp o que não souber;
+  - sem JavaScript, o assistente some.
+- **JavaScript** só nas guias, no formulário de pedido e no assistente, tudo no `<script>` do fim do `index.html`.
+- **Formulário de pedido** (seção `id="contato"`):
   - funciona **por setor**: primeiro o cliente escolhe Edição, Ilustração ou Design (`name="setor"`), e só então aparecem as opções e os campos de detalhe daquele setor. Os elementos com `data-setor="..."` só aparecem no setor correspondente;
   - o cliente preenche a quantidade de cada serviço (segundos para MMV e AMV, minutos para vídeo comum, unidades para o resto);
   - o script soma os valores, aplica 20% de desconto se marcar "primeira comissão" e monta o link `wa.me/554796240480?text=...` com a mensagem pronta;
-  - **os preços do formulário ficam no `data-preco` de cada campo.** Se um preço mudar, mude na tabela de preços, no `data-preco` e em `docs/DADOS.md`.
+  - **os preços do formulário ficam no `data-preco` de cada campo.** Se um preço mudar, mude na tabela de preços, no `data-preco`, em `INSTRUCOES` (`api/assistente.js`) e em `docs/DADOS.md`.
 - **Cores sóbrias**, roxo e verde **sem neon**. Use só as variáveis de `:root` no `index.html`:
   - fundo `#141218`, cartão `#1c1a22`, borda `#2e2a36`
   - texto `#ebe7ee`, texto secundário `#a29cab`

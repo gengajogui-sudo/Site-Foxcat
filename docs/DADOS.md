@@ -40,6 +40,8 @@ O personagem do Flua Fox: pelo azul, cabelo verde, olhos verdes, camiseta ou mol
 
 **Promoção:** 20% de desconto em qualquer pedido na primeira comissão.
 
+Esses preços aparecem em três lugares do código: a tabela `id="precos"` e os `data-preco` no `index.html`, e o texto `INSTRUCOES` do assistente em `api/assistente.js`.
+
 ## Texto original de apresentação (escrito pelo Flua Fox)
 
 > Fala meu mano, tudo bom com você? sou Flua Fox (ou Ethan_M.) e sou Editor, e estou interessado na sua vaga.
