@@ -12,6 +12,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - **Assistente:** colar a chave `GEMINI_API_KEY` no Vercel e fazer um deploy novo (veja `docs/COMO-FAZER.md`). Sem ela, o assistente responde "Não consegui responder agora".
 - **Fox:** conferir no celular de verdade (toque, arraste, placa, lápis nos campos). Foi testado no navegador do app, em 1280 × 800 e 390 × 844. O modo "reduzir movimento" foi conferido só no código.
 
+### Corrigido (documentação)
+- `docs/COMO-FAZER.md`: o passo de mudar textos apontava para `class="intro"`, que não existe mais; agora aponta para a capa (`id="inicio"`), os subtítulos das guias e a seção de pedido.
+- `docs/COMO-FAZER.md`: para testar o assistente, o passo mandava clicar no "bonequinho"; o chat abre pela pílula "dúvidas? fala comigo".
+
 ### Corrigido (auditoria de 14/12/2026)
 - **O Fox e a pílula não cobrem mais o pedido.** O resumo do pedido (total e botão "Enviar pedido no WhatsApp") ganhou `data-fox-evitar`. Parado ou jogando notas, o Fox sai de cima dele. No celular, a pílula "dúvidas? fala comigo" some enquanto estaria sobre o resumo e volta ao rolar. Testado em 390 × 844 em toda a rolagem do pedido e em 1280 × 800 ao entrar em Pedido: nenhuma sobreposição.
 - **O Fox não cobre mais o campo vizinho ao escrever.** Ao escrever ou se pendurar num campo, ele escolhe acima, abaixo ou ao lado, onde cobrir menos os outros campos. Testado nos campos de Ilustração; resta uma sobreposição pequena no campo "Mais alguma coisa?", que ocupa a largura toda.

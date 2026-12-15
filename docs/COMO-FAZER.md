@@ -40,7 +40,7 @@ Abra o `index.html` com dois cliques.
 1. Mude em `docs/DADOS.md`.
 2. Mude no `index.html`:
    - Preços: seção `id="precos"`.
-   - Textos: `class="intro"` e a seção `id="contato"`.
+   - Textos: a apresentação da capa (`header id="inicio"`, no `<p>` dentro de `.meio`), o `<p class="sub">` de cada guia e a seção `id="contato"`.
    - WhatsApp: busque `554796240480`. Aparece nos links `wa.me`, na variável `ZAP` do `<script>` e no número escrito na seção de pedido.
    - Preço: mude na tabela (`id="precos"`) **e** no `data-preco` do campo correspondente do formulário de pedido.
    - Assistente: mude também o texto `INSTRUCOES` em `api/assistente.js`, senão ele vai responder com o preço antigo.
@@ -71,7 +71,7 @@ O assistente usa o Gemini por uma função do Vercel (`api/assistente.js`). A ch
    - Environments: Production (e Preview, se quiser testar)
 3. Opcional: `GEMINI_MODEL` com outro modelo. Sem ela, vale o `MODELO_PADRAO` do arquivo.
 4. Publique de novo (ou Vercel → Deployments → ⋯ → **Redeploy**). Variável nova só vale num deploy novo.
-5. Abra https://sitefoxcat.vercel.app, clique no bonequinho e pergunte algo.
+5. Abra https://sitefoxcat.vercel.app, clique na pílula "dúvidas? fala comigo" (no canto de baixo à direita) e pergunte algo. Clicar no Fox não abre o chat: só o deixa irritado.
 
 Se aparecer "Não consegui responder agora", veja Vercel → projeto → **Logs**. O erro do Gemini aparece lá.
 
